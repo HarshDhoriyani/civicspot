@@ -125,7 +125,7 @@ const AdminLogin = () => {
 
           <div className="text-center space-y-3">
             <p className="text-sm text-slate-500">
-              New government official?{' '}
+              Need an admin account?{' '}
               <Link to="/admin-register" className="text-amber-light hover:text-amber-glow font-semibold transition">
                 Register here
               </Link>

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { validateEmail, validatePhone } from '../utils/helpers';
+import authService from '../services/authService';
 
 const DEPARTMENTS = [
   'Municipal Corporation',
@@ -27,9 +28,28 @@ const AdminRegister = () => {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [bootstrapAllowed, setBootstrapAllowed] = useState(null);
 
-  const { registerAdmin } = useAuth();
+  const { registerAdmin, isAdmin } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+
+    authService.getAdminRegistrationStatus()
+      .then((response) => {
+        if (active) setBootstrapAllowed(response.data.bootstrapAllowed);
+      })
+      .catch(() => {
+        if (active) {
+          setError('Unable to verify admin registration status. Please try again later.');
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -68,14 +88,24 @@ const AdminRegister = () => {
       setError('Official ID is required');
       return;
     }
-    if (!formData.adminAccessCode.trim()) {
+    if (bootstrapAllowed && !isAdmin && !formData.adminAccessCode.trim()) {
       setError('Government access code is required');
       return;
     }
 
     setLoading(true);
     try {
-      const { confirmPassword, ...registerData } = formData;
+      const registerData = {
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+        phone: formData.phone,
+        department: formData.department,
+        officialId: formData.officialId
+      };
+      if (bootstrapAllowed && !isAdmin) {
+        registerData.adminAccessCode = formData.adminAccessCode;
+      }
       await registerAdmin(registerData);
       navigate('/admin');
     } catch (err) {
@@ -107,13 +137,27 @@ const AdminRegister = () => {
             </p>
           </div>
 
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            {error && (
+          {error && (
               <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 animate-shake">
                 <p className="text-sm text-red-400">{error}</p>
               </div>
-            )}
+          )}
 
+          {bootstrapAllowed === null && !isAdmin ? (
+            <p className="text-center text-sm text-slate-400" role="status">
+              Checking admin registration availability...
+            </p>
+          ) : !bootstrapAllowed && !isAdmin ? (
+            <div className="space-y-4 text-center">
+              <p className="text-sm text-slate-400">
+                Admin registration is restricted to signed-in administrators. Sign in with an existing admin account to create an official account.
+              </p>
+              <Link to="/admin-login" className="btn-primary inline-flex justify-center px-6 py-3">
+                Admin Sign In
+              </Link>
+            </div>
+          ) : (
+          <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
                 <label className="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
@@ -148,29 +192,29 @@ const AdminRegister = () => {
                 <label className="block text-sm font-medium text-slate-300 mb-2">Confirm Password</label>
                 <input name="confirmPassword" type="password" required value={formData.confirmPassword} onChange={handleChange} className="input-field" placeholder="••••••••" />
               </div>
-              <div className="sm:col-span-2">
+              {bootstrapAllowed && !isAdmin && <div className="sm:col-span-2">
                 <label className="block text-sm font-medium text-slate-300 mb-2">
-                  Government Access Code
+                  Initial Admin Setup Code
                 </label>
                 <input name="adminAccessCode" type="password" required value={formData.adminAccessCode} onChange={handleChange} className="input-field" placeholder="Provided by your department" />
-                <p className="mt-1.5 text-xs text-slate-500">Contact your department head for the access code</p>
-              </div>
+                <p className="mt-1.5 text-xs text-slate-500">This code is only used to create the first admin account.</p>
+              </div>}
             </div>
 
             <button type="submit" disabled={loading} className="btn-primary w-full py-3.5 mt-2">
               {loading ? 'Creating account...' : 'Register Official Account →'}
             </button>
           </form>
+          )}
 
           <div className="divider-gradient" />
 
           <div className="text-center space-y-3">
-            <p className="text-sm text-slate-500">
-              Already registered?{' '}
-              <Link to="/admin-login" className="text-teal-light hover:text-teal-glow font-semibold transition">
-                Sign in
-              </Link>
-            </p>
+            {isAdmin && (
+              <p className="text-sm text-slate-500">
+                Signed in as an administrator. New official accounts will need to sign in separately.
+              </p>
+            )}
             <Link to="/register" className="inline-block text-xs text-slate-600 hover:text-slate-400 transition">
               ← Citizen registration
             </Link>

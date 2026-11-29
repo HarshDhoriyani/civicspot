@@ -59,10 +59,12 @@ Create a `.env` file in the `backend` folder and add the following variables:
 PORT=5000
 MONGO_URI=your_mongodb_uri
 JWT_SECRET=your_jwt_secret
+ADMIN_ACCESS_CODE=your_one_time_initial_admin_code
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 ```
+`ADMIN_ACCESS_CODE` is required only to create the first admin account through `/admin-register`. After the first admin exists, new official accounts can only be created by a signed-in admin.
 Start the backend server:
 ```bash
 npm start

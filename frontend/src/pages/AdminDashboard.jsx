@@ -85,6 +85,9 @@ const AdminDashboard = () => {
           </div>
           <h1 className="text-4xl font-display font-bold text-white">Admin Dashboard</h1>
           <p className="text-slate-400 mt-2">Manage and resolve community issues</p>
+          <Link to="/admin-register" className="inline-flex mt-4 text-sm font-semibold text-teal-light hover:text-teal-glow transition-colors">
+            Register an official account
+          </Link>
         </div>
 
         {/* Stats Cards */}

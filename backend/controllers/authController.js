@@ -187,17 +187,64 @@ exports.updateProfile = async (req, res) => {
   }
 };
 
+let bootstrapAdminIndexPromise;
+
+const ensureBootstrapAdminIndex = async () => {
+  if (!bootstrapAdminIndexPromise) {
+    bootstrapAdminIndexPromise = User.collection.createIndex(
+      { isBootstrapAdmin: 1 },
+      { unique: true, partialFilterExpression: { isBootstrapAdmin: true } }
+    );
+  }
+
+  try {
+    await bootstrapAdminIndexPromise;
+  } catch (error) {
+    bootstrapAdminIndexPromise = null;
+    throw error;
+  }
+};
+
+// @desc    Get whether the initial admin account can be bootstrapped
+// @route   GET /api/auth/admin/registration-status
+// @access  Public
+exports.getAdminRegistrationStatus = async (req, res) => {
+  try {
+    await ensureBootstrapAdminIndex();
+    const adminExists = await User.exists({ role: 'admin' });
+    res.status(200).json({
+      success: true,
+      data: { bootstrapAllowed: !adminExists }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error checking admin registration status',
+      error: error.message
+    });
+  }
+};
+
 // @desc    Register government official (admin)
 // @route   POST /api/auth/admin/register
-// @access  Public (requires admin access code)
+// @access  Initial setup code or authenticated admin
 exports.registerAdmin = async (req, res) => {
   try {
     const { name, email, password, phone, department, officialId, adminAccessCode } = req.body;
+    await ensureBootstrapAdminIndex();
+    const bootstrapAllowed = !(await User.exists({ role: 'admin' }));
 
-    if (!adminAccessCode || adminAccessCode !== process.env.ADMIN_ACCESS_CODE) {
+    if (bootstrapAllowed && (!adminAccessCode || adminAccessCode !== process.env.ADMIN_ACCESS_CODE)) {
       return res.status(403).json({
         success: false,
-        message: 'Invalid government access code'
+        message: 'Invalid initial admin setup code'
+      });
+    }
+
+    if (!bootstrapAllowed && req.user?.role !== 'admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'An existing admin account is required to register another official'
       });
     }
 
@@ -223,29 +270,38 @@ exports.registerAdmin = async (req, res) => {
       phone,
       department,
       officialId,
-      role: 'admin'
+      role: 'admin',
+      isBootstrapAdmin: bootstrapAllowed
     });
 
-    const token = generateToken(user._id);
-
+    const userData = {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      role: user.role,
+      department: user.department,
+      officialId: user.officialId,
+      avatar: user.avatar
+    };
     res.status(201).json({
       success: true,
-      message: 'Official account registered successfully',
+      message: bootstrapAllowed
+        ? 'Initial official account registered successfully'
+        : 'Official account registered successfully',
       data: {
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          phone: user.phone,
-          role: user.role,
-          department: user.department,
-          officialId: user.officialId,
-          avatar: user.avatar
-        },
-        token
+        user: userData,
+        ...(bootstrapAllowed && { token: generateToken(user._id) })
       }
     });
   } catch (error) {
+    if (error.code === 11000 && error.keyPattern?.isBootstrapAdmin) {
+      return res.status(409).json({
+        success: false,
+        message: 'The initial admin account has already been created'
+      });
+    }
+
     res.status(500).json({
       success: false,
       message: 'Error registering official account',

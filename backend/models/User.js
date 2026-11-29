@@ -33,6 +33,11 @@ const userSchema = new mongoose.Schema({
     enum: ['citizen', 'admin'],
     default: 'citizen'
   },
+  isBootstrapAdmin: {
+    type: Boolean,
+    default: false,
+    select: false
+  },
   department: {
     type: String,
     trim: true,
@@ -58,6 +63,11 @@ const userSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+
+userSchema.index(
+  { isBootstrapAdmin: 1 },
+  { unique: true, partialFilterExpression: { isBootstrapAdmin: true } }
+);
 
 // Hash password before saving
 userSchema.pre('save', async function() {

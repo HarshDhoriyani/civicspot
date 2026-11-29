@@ -35,13 +35,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   const registerAdmin = async (userData) => {
-    try {
-      const response = await authService.registerAdmin(userData);
-      setUser(response.data.user);
-      return response;
-    } catch (error) {
-      throw error;
-    }
+    const response = await authService.registerAdmin(userData);
+    if (response.data.token) setUser(response.data.user);
+    return response;
   };
 
   const login = async (credentials) => {
