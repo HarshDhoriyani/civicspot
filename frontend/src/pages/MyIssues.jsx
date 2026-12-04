@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import issueService from '../services/issueService';
 import IssueList from '../components/issues/IssueList';
 import Loader from '../components/common/Loader';
+import RequestError from '../components/common/RequestError';
 
 const MyIssues = () => {
   const [issues, setIssues] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [stats, setStats] = useState({
     total: 0,
     pending: 0,
@@ -21,12 +23,14 @@ const MyIssues = () => {
 
   const fetchMyIssues = async () => {
     setLoading(true);
+    setError('');
     try {
       const response = await issueService.getMyIssues();
       setIssues(response.data);
       calculateStats(response.data);
     } catch (error) {
       console.error('Error fetching issues:', error);
+      setError('We couldn’t retrieve your reported issues. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -60,6 +64,10 @@ const MyIssues = () => {
           <p className="text-slate-400 mt-2">Track the status of issues you've reported</p>
         </div>
 
+        {error ? (
+          <RequestError message={error} onRetry={fetchMyIssues} />
+        ) : (
+        <>
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
           <div className="stat-card">
@@ -106,6 +114,8 @@ const MyIssues = () => {
           </div>
         ) : (
           <IssueList issues={issues} loading={false} />
+        )}
+        </>
         )}
       </div>
     </div>

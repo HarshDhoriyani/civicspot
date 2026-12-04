@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import IssueList from '../components/issues/IssueList';
 import IssueFilter from '../components/issues/IssueFilter';
 import issueService from '../services/issueService';
+import RequestError from '../components/common/RequestError';
 
 const Dashboard = () => {
   const [issues, setIssues] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [filters, setFilters] = useState({
     category: '',
     status: '',
@@ -21,6 +23,7 @@ const Dashboard = () => {
 
   const fetchIssues = async() => {
     setLoading(true);
+    setError('');
     try {
         const response = await issueService.getAllIssues(filters);
         setIssues(response.data);
@@ -28,6 +31,7 @@ const Dashboard = () => {
     }
     catch (error) {
         console.error('Error fetching issues: ', error);
+        setError('We couldn’t retrieve community issues. Check your connection and try again.');
     }
     finally {
         setLoading(false);
@@ -58,10 +62,15 @@ const Dashboard = () => {
             {/*Filters*/}
             <IssueFilter filters={filters} onFilterChange={handleFilterChange}/>
             {/* Issue List */}
-            <IssueList issues={issues} loading={loading}/>
+            <IssueList
+              issues={issues}
+              loading={loading}
+              error={error}
+              onRetry={fetchIssues}
+            />
 
             {/* Pagination */}
-            {totalPages > 1 && (
+            {!error && totalPages > 1 && (
                 <div className="mt-12 flex justify-center gap-2">
                     <button
                         onClick={() => handlePageChange(filters.page - 1)}

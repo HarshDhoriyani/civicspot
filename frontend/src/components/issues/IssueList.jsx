@@ -1,9 +1,14 @@
 import IssueCard from './IssueCard';
 import Loader from '../common/Loader';
+import RequestError from '../common/RequestError';
 
-const IssueList = ({ issues, loading }) => {
+const IssueList = ({ issues, loading, error, onRetry }) => {
   if (loading) {
     return <Loader />;
+  }
+
+  if (error) {
+    return <RequestError message={error} onRetry={onRetry} />;
   }
 
   if (!issues || issues.length === 0) {

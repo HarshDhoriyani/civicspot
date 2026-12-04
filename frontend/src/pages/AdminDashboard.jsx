@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import issueService from '../services/issueService';
 import Loader from '../components/common/Loader';
+import RequestError from '../components/common/RequestError';
 import { formatDate, getCategoryInfo, getStatusInfo } from '../utils/helpers';
 import { ISSUE_CATEGORIES, ISSUE_STATUS } from '../utils/constants';
 
 const AdminDashboard = () => {
   const [issues, setIssues] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [stats, setStats] = useState({
     total: 0,
     pending: 0,
@@ -26,12 +28,14 @@ const AdminDashboard = () => {
 
   const fetchAllIssues = async () => {
     setLoading(true);
+    setLoadError('');
     try {
       const response = await issueService.getAllIssues({ limit: 100 });
       setIssues(response.data);
       calculateStats(response.data);
     } catch (error) {
       console.error('Error fetching issues:', error);
+      setLoadError('We couldn’t retrieve the issues dashboard. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -90,6 +94,10 @@ const AdminDashboard = () => {
           </Link>
         </div>
 
+        {loadError ? (
+          <RequestError message={loadError} onRetry={fetchAllIssues} />
+        ) : (
+        <>
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
           <div className="stat-card">
@@ -199,6 +207,8 @@ const AdminDashboard = () => {
             </table>
           </div>
         </div>
+        </>
+        )}
 
         {/* Status Update Modal */}
         {selectedIssue && (
