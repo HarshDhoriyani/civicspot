@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import issueService from '../services/issueService';
 import IssueList from '../components/issues/IssueList';
@@ -9,6 +9,8 @@ const MyIssues = () => {
   const [issues, setIssues] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [stats, setStats] = useState({
     total: 0,
     pending: 0,
@@ -17,34 +19,29 @@ const MyIssues = () => {
     rejected: 0
   });
 
-  useEffect(() => {
-    fetchMyIssues();
-  }, []);
-
-  const fetchMyIssues = async () => {
+  const fetchMyIssues = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
-      const response = await issueService.getMyIssues();
+      const response = await issueService.getMyIssues({ page, limit: 9 });
       setIssues(response.data);
-      calculateStats(response.data);
+      setStats(response.stats);
+      setTotalPages(response.pages || 1);
     } catch (error) {
       console.error('Error fetching issues:', error);
       setError('We couldn’t retrieve your reported issues. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [page]);
 
-  const calculateStats = (issuesData) => {
-    const stats = {
-      total: issuesData.length,
-      pending: issuesData.filter(i => i.status === 'pending').length,
-      inProgress: issuesData.filter(i => i.status === 'in_progress').length,
-      resolved: issuesData.filter(i => i.status === 'resolved').length,
-      rejected: issuesData.filter(i => i.status === 'rejected').length
-    };
-    setStats(stats);
+  useEffect(() => {
+    fetchMyIssues();
+  }, [fetchMyIssues]);
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (loading) {
@@ -114,6 +111,40 @@ const MyIssues = () => {
           </div>
         ) : (
           <IssueList issues={issues} loading={false} />
+        )}
+        {!error && totalPages > 1 && (
+          <div className="mt-12 flex justify-center items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handlePageChange(page - 1)}
+              disabled={page === 1}
+              className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-slate-300 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Previous
+            </button>
+            {[...Array(totalPages)].map((_, index) => (
+              <button
+                type="button"
+                key={index + 1}
+                onClick={() => handlePageChange(index + 1)}
+                className={`w-10 h-10 rounded-lg text-sm font-semibold ${
+                  page === index + 1
+                    ? 'bg-teal-600 text-white'
+                    : 'bg-white/5 border border-white/10 text-slate-300'
+                }`}
+              >
+                {index + 1}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => handlePageChange(page + 1)}
+              disabled={page === totalPages}
+              className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-slate-300 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </button>
+          </div>
         )}
         </>
         )}

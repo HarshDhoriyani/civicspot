@@ -30,8 +30,9 @@ const issueService = {
   },
 
   // Get user's issues
-  getMyIssues: async () => {
-    const response = await api.get('/issues/user/my-issues');
+  getMyIssues: async (filters = {}) => {
+    const queryParams = new URLSearchParams(filters).toString();
+    const response = await api.get(`/issues/user/my-issues${queryParams ? `?${queryParams}` : ''}`);
     return response.data;
   },
 

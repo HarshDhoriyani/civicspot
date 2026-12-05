@@ -433,16 +433,44 @@ exports.upvoteIssue = async (req, res) => {
 // @access  Private
 exports.getMyIssues = async (req, res) => {
   try {
-    const issues = await Issue.find({ 
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 9, 1), 50);
+    const query = {
       reportedBy: req.user.id,
-      isActive: true 
-    })
-    .sort('-createdAt')
-    .populate('assignedTo', 'name email');
+      isActive: true
+    };
+
+    const [issues, total, statusCounts] = await Promise.all([
+      Issue.find(query)
+        .sort('-createdAt')
+        .populate('assignedTo', 'name')
+        .skip((page - 1) * limit)
+        .limit(limit),
+      Issue.countDocuments(query),
+      Issue.aggregate([
+        { $match: query },
+        { $group: { _id: '$status', count: { $sum: 1 } } }
+      ])
+    ]);
+
+    const statusMap = statusCounts.reduce((result, item) => {
+      result[item._id] = item.count;
+      return result;
+    }, {});
 
     res.status(200).json({
       success: true,
       count: issues.length,
+      total,
+      pages: Math.ceil(total / limit),
+      currentPage: page,
+      stats: {
+        total,
+        pending: statusMap.pending || 0,
+        inProgress: statusMap.in_progress || 0,
+        resolved: statusMap.resolved || 0,
+        rejected: statusMap.rejected || 0
+      },
       data: issues
     });
   } catch (error) {
