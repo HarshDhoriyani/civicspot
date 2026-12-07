@@ -1,4 +1,5 @@
 const Issue = require('../models/Issue');
+const User = require('../models/User');
 const { cloudinary } = require('../config/cloudinary');
 
 // @desc    Create new issue
@@ -148,14 +149,16 @@ exports.getAllIssues = async (req, res) => {
 // @access  Public
 exports.getIssueStats = async (req, res) => {
   try {
-    const [totalIssues, resolvedIssues] = await Promise.all([
+    const [totalIssues, resolvedIssues, registeredCitizens, governmentOfficials] = await Promise.all([
       Issue.countDocuments({ isActive: true }),
-      Issue.countDocuments({ isActive: true, status: 'resolved' })
+      Issue.countDocuments({ isActive: true, status: 'resolved' }),
+      User.countDocuments({ role: 'citizen', isActive: true }),
+      User.countDocuments({ role: 'admin', isActive: true })
     ]);
 
     res.status(200).json({
       success: true,
-      data: { totalIssues, resolvedIssues }
+      data: { totalIssues, resolvedIssues, registeredCitizens, governmentOfficials }
     });
   } catch (error) {
     res.status(500).json({

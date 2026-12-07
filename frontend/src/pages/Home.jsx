@@ -6,6 +6,8 @@ import issueService from '../services/issueService';
 const STATS = [
   { key: 'totalIssues', label: 'Issues Reported', color: '#14b8a6' },
   { key: 'resolvedIssues', label: 'Issues Resolved', color: '#22c55e' },
+  { key: 'registeredCitizens', label: 'Registered Citizens', color: '#4a7fd4' },
+  { key: 'governmentOfficials', label: 'Government Officials', color: '#f59e0b' },
 ];
 
 const FEATURES = [
@@ -187,7 +189,7 @@ const Home = () => {
       {/* ── STATS BAND ───────────────────────── */}
       <section className="relative py-20 border-y border-white/5" style={{ background: 'linear-gradient(180deg, rgba(10,17,32,0) 0%, rgba(10,17,32,0.8) 50%, rgba(10,17,32,0) 100%)' }}>
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {statsState.status === 'ready' ? (
               STATS.map(({ key, label, color }) => (
                 <div key={label} className="text-center group">
