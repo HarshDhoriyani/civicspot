@@ -37,7 +37,12 @@ exports.createIssue = async (req, res) => {
     }
 
     // Validate location structure
-    if (!locationData.address || !locationData.coordinates || !locationData.coordinates.lat || !locationData.coordinates.lng) {
+    if (
+      !locationData.address
+      || !locationData.coordinates
+      || typeof locationData.coordinates.lat !== 'number'
+      || typeof locationData.coordinates.lng !== 'number'
+    ) {
       console.log('❌ Invalid location structure');
       return res.status(400).json({
         success: false,

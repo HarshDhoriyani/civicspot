@@ -5,6 +5,67 @@ import issueService from '../services/issueService';
 import { ISSUE_CATEGORIES } from '../utils/constants';
 import Toast from '../components/common/Toast';
 
+const geocodeAddress = async (address) => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+  try {
+    const params = new URLSearchParams({
+      q: address,
+      format: 'jsonv2',
+      addressdetails: '1',
+      limit: '1'
+    });
+    let response;
+    try {
+      response = await fetch(
+        `https://nominatim.openstreetmap.org/search?${params}`,
+        { headers: { Accept: 'application/json' }, signal: controller.signal }
+      );
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        throw new Error('Location lookup timed out. Please try again.');
+      }
+      throw new Error('Unable to verify this location. Check your connection and try again.');
+    }
+
+    if (!response.ok) {
+      throw new Error('Location lookup is temporarily unavailable. Please try again.');
+    }
+
+    let results;
+    try {
+      results = await response.json();
+    } catch {
+      throw new Error('Location lookup returned an invalid response. Please try again.');
+    }
+    if (!Array.isArray(results)) {
+      throw new Error('Location lookup returned an invalid response. Please try again.');
+    }
+
+    const [match] = results;
+    if (!match) {
+      throw new Error('We couldn’t find that location. Please enter a more specific address.');
+    }
+
+    const lat = Number(match.lat);
+    const lng = Number(match.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      throw new Error('The location lookup returned invalid coordinates. Please try another address.');
+    }
+
+    return {
+      address: match.display_name || address,
+      coordinates: { lat, lng },
+      city: match.address?.city || match.address?.town || match.address?.village || '',
+      state: match.address?.state || '',
+      pincode: match.address?.postcode || ''
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+};
+
 const ReportIssue = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -15,10 +76,7 @@ const ReportIssue = () => {
     category: '',
     location: {
       address: '',
-      coordinates: {
-        lat: 28.6139,
-        lng: 77.2090
-      }
+      coordinates: null
     }
   });
 
@@ -33,13 +91,10 @@ const ReportIssue = () => {
     const { name, value } = e.target;
     
     if (name === 'address') {
-      setFormData({
-        ...formData,
-        location: {
-          ...formData.location,
-          address: value
-        }
-      });
+      setFormData((previous) => ({
+        ...previous,
+        location: { address: value, coordinates: null }
+      }));
     } else {
       setFormData({
         ...formData,
@@ -99,8 +154,8 @@ const ReportIssue = () => {
         // Format address
         const address = data.display_name || `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
 
-        setFormData({
-          ...formData,
+        setFormData((previous) => ({
+          ...previous,
           location: {
             address: address,
             coordinates: { lat, lng },
@@ -108,7 +163,7 @@ const ReportIssue = () => {
             state: data.address?.state || '',
             pincode: data.address?.postcode || ''
           }
-        });
+        }));
 
         setToast({ message: 'Location captured successfully!', type: 'success' });
 
@@ -116,13 +171,13 @@ const ReportIssue = () => {
         console.error('Geocoding error:', error);
         
         // If geocoding fails, still set coordinates with basic address
-        setFormData({
-          ...formData,
+        setFormData((previous) => ({
+          ...previous,
           location: {
             address: `Latitude: ${lat.toFixed(6)}, Longitude: ${lng.toFixed(6)}`,
             coordinates: { lat, lng }
           }
-        });
+        }));
 
         setToast({ message: 'Location captured but address lookup failed', type: 'warning' });
       }
@@ -185,12 +240,27 @@ const ReportIssue = () => {
     }
 
     try {
+      let location = formData.location;
+      const coordinates = location.coordinates;
+      const hasValidCoordinates = coordinates
+        && Number.isFinite(coordinates.lat)
+        && Number.isFinite(coordinates.lng)
+        && coordinates.lat >= -90
+        && coordinates.lat <= 90
+        && coordinates.lng >= -180
+        && coordinates.lng <= 180;
+
+      if (!hasValidCoordinates) {
+        location = await geocodeAddress(location.address.trim());
+        setFormData((previous) => ({ ...previous, location }));
+      }
+
       // Create FormData for file upload
       const submitData = new FormData();
       submitData.append('title', formData.title);
       submitData.append('description', formData.description);
       submitData.append('category', formData.category);
-      submitData.append('location', JSON.stringify(formData.location));
+      submitData.append('location', JSON.stringify(location));
 
       // Append images
       images.forEach((image) => {
@@ -204,7 +274,8 @@ const ReportIssue = () => {
         navigate('/issues');
       }, 2000);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to report issue. Please try again.');
+      console.error('Error reporting issue:', err);
+      setError(err.response?.data?.message || err.message || 'Failed to report issue. Please try again.');
     } finally {
       setLoading(false);
     }
