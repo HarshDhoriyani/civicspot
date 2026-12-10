@@ -74,21 +74,60 @@ const Register = () => {
   const passwordStrength = getPasswordStrength(formData.password);
 
   return (
-    <div className="min-h-screen bg-civic-950 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden noise-overlay">
-      {/* Background Glows */}
-      <div className="hero-glow w-[500px] h-[500px] bg-teal-glow/15 top-[-100px] left-[-100px] animate-pulse-glow" />
-      <div className="hero-glow w-[400px] h-[400px] bg-amber-glow/10 bottom-[-100px] right-[-100px] animate-float" />
-      <div className="absolute inset-0 bg-grid-pattern bg-[size:60px_60px] opacity-10 pointer-events-none" />
+    <div className="min-h-screen bg-civic-950 flex relative overflow-hidden">
+      <div className="hidden lg:flex flex-col justify-between w-[44%] p-12 relative overflow-hidden"
+        style={{ background: 'linear-gradient(160deg, rgba(10,17,32,1) 0%, rgba(6,11,20,1) 100%)' }}>
+        <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full blur-[120px] pointer-events-none"
+          style={{ background: 'rgba(20,184,166,0.08)' }} />
+        <div className="absolute bottom-0 right-0 w-[300px] h-[300px] rounded-full blur-[80px] pointer-events-none"
+          style={{ background: 'rgba(74,127,212,0.08)' }} />
+
+        <Link to="/" className="flex items-center gap-3 relative z-10">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center"
+            style={{ background: 'rgba(20,184,166,0.15)', border: '1px solid rgba(20,184,166,0.3)' }}>
+            <span className="font-display text-xl font-bold text-teal-light">C</span>
+          </div>
+          <span className="font-display text-xl font-bold text-white">CivicSpot</span>
+        </Link>
+
+        <div className="relative z-10">
+          <h2 className="text-4xl font-display font-extrabold text-white mb-5 leading-snug">
+            Make your<br />community better.
+          </h2>
+          <p className="text-slate-500 leading-relaxed mb-10">
+            Join citizens reporting and resolving local issues across India.
+          </p>
+          <div className="space-y-4">
+            {['Report issues in 60 seconds', 'Track real-time resolution', 'Upvote what matters most'].map((item) => (
+              <div key={item} className="flex items-center gap-3">
+                <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
+                  style={{ background: 'rgba(20,184,166,0.15)', border: '1px solid rgba(20,184,166,0.3)' }}>
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-glow" />
+                </div>
+                <span className="text-slate-400 text-sm">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="text-slate-700 text-xs relative z-10">© 2025 CivicSpot. All rights reserved.</p>
+      </div>
+
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-12 py-12 relative overflow-hidden noise-overlay">
+        <div className="hero-glow w-[500px] h-[500px] bg-teal-glow/15 top-[-100px] left-[-100px] animate-pulse-glow" />
+        <div className="hero-glow w-[400px] h-[400px] bg-amber-glow/10 bottom-[-100px] right-[-100px] animate-float" />
+        <div className="absolute inset-0 bg-grid-pattern bg-[size:60px_60px] opacity-10 pointer-events-none" />
 
       <div className="max-w-md w-full relative z-10 animate-fade-up">
         <div className="glass-strong rounded-3xl p-8 shadow-2xl border border-white/10 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-teal-glow/50 to-transparent" />
 
           <div className="text-center mb-8">
-            <div className="flex justify-center mb-4">
+            <div className="lg:hidden flex items-center justify-center gap-3 mb-8">
               <div className="w-16 h-16 bg-teal-glow/10 border border-teal-glow/20 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(20,184,166,0.15)]">
                 <span className="font-display text-3xl font-bold text-teal-light">C</span>
               </div>
+              <span className="font-display text-xl font-bold text-white">CivicSpot</span>
             </div>
             <h2 className="text-3xl font-display font-bold text-white">
               Join CivicSpot
@@ -274,6 +313,7 @@ const Register = () => {
             </Link>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
