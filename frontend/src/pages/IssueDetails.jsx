@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import issueService from '../services/issueService';
 import Loader from '../components/common/Loader';
+import Toast from '../components/common/Toast';
 import { formatDateTime, getTimeAgo, getCategoryInfo, getStatusInfo } from '../utils/helpers';
 import { ISSUE_CATEGORIES, ISSUE_STATUS } from '../utils/constants';
 
@@ -15,21 +16,25 @@ const IssueDetails = () => {
   const [loading, setLoading] = useState(true);
   const [commentText, setCommentText] = useState('');
   const [submittingComment, setSubmittingComment] = useState(false);
+  const [updatingUpvote, setUpdatingUpvote] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const [toast, setToast] = useState(null);
 
-  useEffect(() => {
-    fetchIssue();
-  }, [id]);
-
-  const fetchIssue = async () => {
+  const fetchIssue = useCallback(async () => {
     try {
       const response = await issueService.getIssueById(id);
       setIssue(response.data);
     } catch (error) {
       console.error('Error fetching issue:', error);
+      setActionError('We couldn’t load this issue. Please go back and try again.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    fetchIssue();
+  }, [fetchIssue]);
 
   const handleUpvote = async () => {
     if (!isAuthenticated) {
@@ -37,25 +42,59 @@ const IssueDetails = () => {
       return;
     }
 
+    setUpdatingUpvote(true);
+    setActionError('');
+
+    const wasUpvoted = issue.upvotes?.some((upvote) =>
+      (typeof upvote === 'object' ? upvote._id : upvote)?.toString() === user.id
+    );
+    const previousIssue = issue;
+
+    setIssue((current) => ({
+      ...current,
+      upvoteCount: Math.max(0, (current.upvoteCount || 0) + (wasUpvoted ? -1 : 1)),
+      upvotes: wasUpvoted
+        ? current.upvotes.filter((upvote) =>
+            (typeof upvote === 'object' ? upvote._id : upvote)?.toString() !== user.id
+          )
+        : [...(current.upvotes || []), user.id]
+    }));
+
     try {
-      await issueService.upvoteIssue(id);
-      fetchIssue();
+      const response = await issueService.upvoteIssue(id);
+      setIssue((current) => ({
+        ...current,
+        upvoteCount: response.data.upvoteCount,
+        upvotes: response.data.isUpvoted
+          ? [...(current.upvotes || []), user.id]
+          : (current.upvotes || []).filter((upvote) =>
+              (typeof upvote === 'object' ? upvote._id : upvote)?.toString() !== user.id
+            )
+      }));
     } catch (error) {
       console.error('Error upvoting:', error);
+      setIssue(previousIssue);
+      setActionError(error.response?.data?.message || 'Couldn’t update your upvote. Please try again.');
+    } finally {
+      setUpdatingUpvote(false);
     }
   };
 
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
-    if (!commentText.trim()) return;
+    const text = commentText.trim();
+    if (!text) return;
 
     setSubmittingComment(true);
+    setActionError('');
     try {
-      await issueService.addComment(id, commentText);
+      const response = await issueService.addComment(id, text);
       setCommentText('');
-      fetchIssue();
+      setIssue((current) => ({ ...current, comments: response.data }));
+      setToast({ message: 'Comment posted successfully.', type: 'success' });
     } catch (error) {
       console.error('Error adding comment:', error);
+      setActionError(error.response?.data?.message || 'Couldn’t post your comment. Please try again.');
     } finally {
       setSubmittingComment(false);
     }
@@ -80,10 +119,19 @@ const IssueDetails = () => {
 
   const category = getCategoryInfo(issue.category, ISSUE_CATEGORIES);
   const status = getStatusInfo(issue.status, ISSUE_STATUS);
-  const isUpvoted = issue.upvotes?.includes(user?.id);
+  const isUpvoted = issue.upvotes?.some((upvote) =>
+    (typeof upvote === 'object' ? upvote._id : upvote)?.toString() === user?.id
+  );
 
   return (
     <div className="min-h-screen bg-civic-950 py-12 relative overflow-hidden">
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
       <div className="hero-glow w-[600px] h-[600px] bg-teal-glow/10 top-[-200px] left-[-200px] animate-pulse-glow" />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Back Button */}
@@ -134,17 +182,25 @@ const IssueDetails = () => {
               {/* Upvote Button */}
               <button
                 onClick={handleUpvote}
+                disabled={updatingUpvote}
+                aria-pressed={isUpvoted}
                 className={`flex flex-col items-center justify-center min-w-[90px] p-4 rounded-2xl border transition-all duration-300 ${
                   isUpvoted
                     ? 'border-teal-500/50 bg-teal-500/10 text-teal-light shadow-[0_0_15px_rgba(20,184,166,0.15)]'
                     : 'border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10 text-slate-300'
-                }`}
+                } disabled:opacity-60 disabled:cursor-not-allowed`}
               >
-                <span className="text-sm font-semibold mb-1">Upvote</span>
+                <span className="text-sm font-semibold mb-1">{updatingUpvote ? 'Updating...' : isUpvoted ? 'Upvoted' : 'Upvote'}</span>
                 <span className="font-display font-bold text-xl">{issue.upvoteCount || 0}</span>
                 <span className="text-[10px] uppercase tracking-wider font-semibold opacity-70">Upvotes</span>
               </button>
             </div>
+
+            {actionError && (
+              <div className="mb-8 rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3" role="alert">
+                <p className="text-sm text-red-300">{actionError}</p>
+              </div>
+            )}
 
             {/* Description */}
             <div className="mb-8">
@@ -169,18 +225,22 @@ const IssueDetails = () => {
                 <form onSubmit={handleCommentSubmit} className="mb-8">
                   <textarea
                     value={commentText}
-                    onChange={(e) => setCommentText(e.target.value)}
+                    onChange={(e) => setCommentText(e.target.value.slice(0, 500))}
                     placeholder="Join the discussion..."
                     className="input-field resize-none mb-3"
                     rows="3"
+                    maxLength={500}
                   />
-                  <button
-                    type="submit"
-                    disabled={!commentText.trim() || submittingComment}
-                    className="btn-primary"
-                  >
-                    {submittingComment ? 'Posting...' : 'Post Comment'}
-                  </button>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-xs text-slate-500">{commentText.length}/500</span>
+                    <button
+                      type="submit"
+                      disabled={!commentText.trim() || submittingComment}
+                      className="btn-primary"
+                    >
+                      {submittingComment ? 'Posting...' : 'Post Comment'}
+                    </button>
+                  </div>
                 </form>
               )}
 

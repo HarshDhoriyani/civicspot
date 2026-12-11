@@ -352,12 +352,19 @@ exports.deleteIssue = async (req, res) => {
 // @access  Private
 exports.addComment = async (req, res) => {
   try {
-    const { text } = req.body;
+    const text = typeof req.body.text === 'string' ? req.body.text.trim() : '';
 
     if (!text) {
       return res.status(400).json({
         success: false,
         message: 'Comment text is required'
+      });
+    }
+
+    if (text.length > 500) {
+      return res.status(400).json({
+        success: false,
+        message: 'Comment cannot exceed 500 characters'
       });
     }
 
