@@ -109,7 +109,7 @@ const IssueDetails = () => {
       <div className="min-h-screen bg-civic-950 flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-display font-bold text-white">Issue not found</h2>
-          <button onClick={() => navigate('/issues')} className="mt-4 text-teal-light hover:text-teal-glow transition-colors">
+          <button type="button" onClick={() => navigate('/issues')} className="mt-4 text-teal-light hover:text-teal-glow transition-colors">
             ← Go back to issues
           </button>
         </div>
@@ -136,6 +136,7 @@ const IssueDetails = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Back Button */}
         <button
+          type="button"
           onClick={() => navigate('/issues')}
           className="mb-8 flex items-center text-slate-400 hover:text-white transition-colors text-sm font-medium"
         >
@@ -181,6 +182,7 @@ const IssueDetails = () => {
 
               {/* Upvote Button */}
               <button
+                type="button"
                 onClick={handleUpvote}
                 disabled={updatingUpvote}
                 aria-pressed={isUpvoted}

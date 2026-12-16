@@ -73,6 +73,7 @@ const Dashboard = () => {
             {!error && totalPages > 1 && (
                 <div className="mt-12 flex justify-center gap-2">
                     <button
+                        type="button"
                         onClick={() => handlePageChange(filters.page - 1)}
                         disabled={filters.page === 1}
                         className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm">
@@ -82,6 +83,7 @@ const Dashboard = () => {
                 <div className="flex gap-2">
                     {[...Array(totalPages)].map((_, index) => (
                         <button 
+                            type="button"
                             key={index + 1}
                             onClick={() => handlePageChange(index + 1)}
                             className={`w-10 h-10 flex items-center justify-center rounded-lg font-medium text-sm transition-colors ${
@@ -94,6 +96,7 @@ const Dashboard = () => {
                 </div> 
 
                 <button
+                    type="button"
                     onClick={() => handlePageChange(filters.page + 1)}
                     disabled={filters.page === totalPages}
                     className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm"

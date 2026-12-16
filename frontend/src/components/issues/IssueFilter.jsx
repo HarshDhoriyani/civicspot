@@ -77,6 +77,7 @@ const IssueFilter = ({ filters, onFilterChange }) => {
         {/* Clear Button */}
         <div className="flex items-end">
           <button
+            type="button"
             onClick={handleClear}
             className="w-full btn-secondary py-3"
           >

@@ -265,12 +265,14 @@ const AdminDashboard = () => {
 
               <div className="flex gap-4 mt-8">
                 <button
+                  type="button"
                   onClick={() => setSelectedIssue(null)}
                   className="flex-1 btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleStatusUpdate(selectedIssue._id)}
                   disabled={updating}
                   className="flex-1 btn-primary"

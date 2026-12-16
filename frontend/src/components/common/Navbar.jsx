@@ -108,6 +108,7 @@ const Navbar = () => {
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={handleLogout}
                   className="px-4 py-2 rounded-xl text-sm font-medium text-red-400 transition-all hover:text-red-300"
                   style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)' }}
@@ -144,6 +145,7 @@ const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
+            type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2.5 rounded-xl text-slate-400 hover:text-white transition-all"
             style={{ background: mobileOpen ? 'rgba(255,255,255,0.08)' : 'transparent', border: '1px solid rgba(255,255,255,0.08)' }}
@@ -179,7 +181,7 @@ const Navbar = () => {
             ))}
             <div className="h-px my-3" style={{ background: 'rgba(255,255,255,0.06)' }} />
             {isAuthenticated ? (
-              <button onClick={handleLogout}
+              <button type="button" onClick={handleLogout}
                 className="w-full py-3 rounded-xl text-sm font-semibold text-red-400"
                 style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)' }}>
                 Sign Out
