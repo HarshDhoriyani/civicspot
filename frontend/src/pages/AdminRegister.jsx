@@ -116,29 +116,62 @@ const AdminRegister = () => {
   };
 
   return (
-    <div className="min-h-screen bg-civic-950 flex items-center justify-center py-12 px-4 relative overflow-hidden">
-      <div className="hero-glow w-96 h-96 bg-teal-glow/10 top-0 right-1/4 animate-pulse-glow" />
-      <div className="hero-glow w-80 h-80 bg-amber-glow/8 bottom-0 left-1/4 animate-pulse-glow" />
+    <div className="min-h-screen bg-civic-950 flex relative overflow-hidden">
+      <div className="hidden lg:flex flex-col justify-between w-[40%] p-12 relative overflow-hidden border-r border-white/[0.06]"
+        style={{ background: 'linear-gradient(160deg, rgba(17,29,51,0.72), rgba(6,11,20,1))' }}>
+        <div className="absolute top-0 right-0 w-[460px] h-[460px] rounded-full blur-[120px] pointer-events-none bg-amber-glow/[0.08]" />
+        <div className="absolute bottom-0 left-0 w-[320px] h-[320px] rounded-full blur-[100px] pointer-events-none bg-teal-glow/[0.06]" />
+        <Link to="/" className="flex items-center gap-3 relative z-10">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-glow/10 border border-amber-glow/25">
+            <span className="font-display text-xl font-bold text-amber-light">C</span>
+          </div>
+          <span className="font-display text-xl font-bold text-white">CivicSpot</span>
+        </Link>
+        <div className="relative z-10 max-w-md">
+          <p className="text-amber-light text-xs font-semibold tracking-[0.16em] uppercase mb-4">Government workspace</p>
+          <h1 className="text-4xl font-display font-extrabold text-white leading-tight mb-5">
+            Local knowledge. Coordinated action.
+          </h1>
+          <p className="text-slate-400 leading-7 mb-8">
+            Set up an official account to help review community reports and share progress with residents.
+          </p>
+          <div className="rounded-2xl border border-amber-glow/15 bg-amber-glow/[0.05] p-5">
+            <p className="text-sm font-semibold text-white mb-2">Secure official access</p>
+            <p className="text-xs leading-5 text-slate-400">
+              Official registration details help connect reports with the right department.
+            </p>
+          </div>
+        </div>
+        <p className="text-slate-600 text-xs relative z-10">Authorized government personnel only.</p>
+      </div>
 
-      <div className="max-w-lg w-full relative z-10">
-        <div className="glass-strong rounded-3xl p-8 space-y-6 shadow-2xl">
+      <div className="flex-1 flex items-center justify-center py-8 px-4 sm:px-8 lg:px-10 relative overflow-hidden">
+      <div className="hero-glow w-96 h-96 bg-teal-glow/10 top-0 right-0" />
+      <div className="hero-glow w-80 h-80 bg-amber-glow/8 bottom-0 left-0" />
+
+      <div className="max-w-4xl w-full relative z-10">
+        <div className="glass-strong rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl border border-white/10 relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-glow/60 to-transparent" />
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-teal-glow/10 border border-teal-glow/20 mb-5">
-              <span className="font-display text-3xl font-bold text-teal-light">C</span>
+            <div className="lg:hidden flex items-center justify-center gap-3 mb-6">
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-amber-glow/10 border border-amber-glow/25">
+                <span className="font-display text-xl font-bold text-amber-light">C</span>
+              </div>
+              <span className="font-display text-lg font-bold text-white">CivicSpot</span>
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-glow/10 border border-teal-glow/20 text-teal-light text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-glow/10 border border-amber-glow/20 text-amber-light text-xs font-semibold mb-4">
               Official Registration
             </div>
             <h2 className="font-display text-3xl font-bold text-white">
-              Register as Official
+              Create an official account
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              Create your government account to manage community issues
+              Add your department details to manage community issues.
             </p>
           </div>
 
           {error && (
-              <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 animate-shake">
+              <div role="alert" className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 animate-shake">
                 <p className="text-sm text-red-400">{error}</p>
               </div>
           )}
@@ -148,11 +181,11 @@ const AdminRegister = () => {
               Checking admin registration availability...
             </p>
           ) : !bootstrapAllowed && !isAdmin ? (
-            <div className="space-y-4 text-center">
+            <div className="space-y-4 text-center rounded-2xl border border-white/10 bg-white/[0.03] p-6">
               <p className="text-sm text-slate-400">
                 Admin registration is restricted to signed-in administrators. Sign in with an existing admin account to create an official account.
               </p>
-              <Link to="/admin-login" className="btn-primary inline-flex justify-center px-6 py-3">
+              <Link to="/admin-login" className="btn-amber inline-flex justify-center px-6 py-3">
                 Admin Sign In
               </Link>
             </div>
@@ -160,20 +193,20 @@ const AdminRegister = () => {
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
-                <input name="name" type="text" required value={formData.name} onChange={handleChange} className="input-field" placeholder="Dr. Rajesh Kumar" />
+                <label htmlFor="admin-register-name" className="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
+                <input id="admin-register-name" name="name" type="text" autoComplete="name" required value={formData.name} onChange={handleChange} className="input-field" placeholder="Dr. Rajesh Kumar" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Official Email</label>
-                <input name="email" type="email" required value={formData.email} onChange={handleChange} className="input-field" placeholder="official@gov.in" />
+                <label htmlFor="admin-register-email" className="block text-sm font-medium text-slate-300 mb-2">Official Email</label>
+                <input id="admin-register-email" name="email" type="email" autoComplete="email" required value={formData.email} onChange={handleChange} className="input-field" placeholder="official@gov.in" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Phone</label>
-                <input name="phone" type="tel" required maxLength="10" value={formData.phone} onChange={handleChange} className="input-field" placeholder="9876543210" />
+                <label htmlFor="admin-register-phone" className="block text-sm font-medium text-slate-300 mb-2">Phone</label>
+                <input id="admin-register-phone" name="phone" type="tel" autoComplete="tel" required maxLength="10" value={formData.phone} onChange={handleChange} className="input-field" placeholder="9876543210" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Department</label>
-                <select name="department" required value={formData.department} onChange={handleChange} className="input-field">
+                <label htmlFor="admin-register-department" className="block text-sm font-medium text-slate-300 mb-2">Department</label>
+                <select id="admin-register-department" name="department" required value={formData.department} onChange={handleChange} className="input-field">
                   <option value="">Select department</option>
                   {DEPARTMENTS.map((dept) => (
                     <option key={dept} value={dept}>{dept}</option>
@@ -181,27 +214,27 @@ const AdminRegister = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Official ID</label>
-                <input name="officialId" type="text" required value={formData.officialId} onChange={handleChange} className="input-field" placeholder="GOV-2024-001" />
+                <label htmlFor="admin-register-official-id" className="block text-sm font-medium text-slate-300 mb-2">Official ID</label>
+                <input id="admin-register-official-id" name="officialId" type="text" required value={formData.officialId} onChange={handleChange} className="input-field" placeholder="GOV-2024-001" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Password</label>
-                <input name="password" type="password" required value={formData.password} onChange={handleChange} className="input-field" placeholder="••••••••" />
+                <label htmlFor="admin-register-password" className="block text-sm font-medium text-slate-300 mb-2">Password</label>
+                <input id="admin-register-password" name="password" type="password" autoComplete="new-password" required value={formData.password} onChange={handleChange} className="input-field" placeholder="••••••••" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Confirm Password</label>
-                <input name="confirmPassword" type="password" required value={formData.confirmPassword} onChange={handleChange} className="input-field" placeholder="••••••••" />
+                <label htmlFor="admin-register-confirm-password" className="block text-sm font-medium text-slate-300 mb-2">Confirm Password</label>
+                <input id="admin-register-confirm-password" name="confirmPassword" type="password" autoComplete="new-password" required value={formData.confirmPassword} onChange={handleChange} className="input-field" placeholder="••••••••" />
               </div>
               {bootstrapAllowed && !isAdmin && <div className="sm:col-span-2">
-                <label className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="admin-register-access-code" className="block text-sm font-medium text-slate-300 mb-2">
                   Initial Admin Setup Code
                 </label>
-                <input name="adminAccessCode" type="password" required value={formData.adminAccessCode} onChange={handleChange} className="input-field" placeholder="Provided by your department" />
+                <input id="admin-register-access-code" name="adminAccessCode" type="password" autoComplete="off" required value={formData.adminAccessCode} onChange={handleChange} className="input-field" placeholder="Provided by your department" />
                 <p className="mt-1.5 text-xs text-slate-500">This code is only used to create the first admin account.</p>
               </div>}
             </div>
 
-            <button type="submit" disabled={loading} className="btn-primary w-full py-3.5 mt-2">
+            <button type="submit" disabled={loading} className="btn-amber w-full py-3.5 mt-2">
               {loading ? 'Creating account...' : 'Register Official Account →'}
             </button>
           </form>
@@ -218,6 +251,12 @@ const AdminRegister = () => {
             <Link to="/register" className="inline-block text-xs text-slate-600 hover:text-slate-400 transition">
               ← Citizen registration
             </Link>
+            {!isAdmin && (
+              <Link to="/admin-login" className="block text-xs text-amber-light/70 hover:text-amber-light transition">
+                Already an official? Sign in
+              </Link>
+            )}
+          </div>
           </div>
         </div>
       </div>

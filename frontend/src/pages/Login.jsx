@@ -31,7 +31,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-civic-950 flex" style={{ background: '#060b14' }}>
+    <div className="min-h-screen bg-civic-950 flex relative overflow-hidden" style={{ background: '#060b14' }}>
       {/* Left Panel */}
       <div className="hidden lg:flex flex-col justify-between w-[44%] p-12 relative overflow-hidden"
         style={{ background: 'linear-gradient(160deg, rgba(10,17,32,1) 0%, rgba(6,11,20,1) 100%)' }}>
@@ -72,12 +72,13 @@ const Login = () => {
       </div>
 
       {/* Right Panel */}
-      <div className="flex-1 flex items-center justify-center px-6 py-16 relative overflow-hidden">
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-8 lg:px-12 py-10 sm:py-16 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full blur-[100px] pointer-events-none"
           style={{ background: 'rgba(20,184,166,0.06)' }} />
 
-        <div className="w-full max-w-md relative z-10">
-          <div className="mb-10">
+        <div className="w-full max-w-md relative z-10 glass-strong rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-teal-glow/60 to-transparent" />
+          <div className="mb-8">
             <div className="lg:hidden flex items-center gap-3 mb-8">
               <div className="w-9 h-9 rounded-xl flex items-center justify-center"
                 style={{ background: 'rgba(20,184,166,0.15)', border: '1px solid rgba(20,184,166,0.3)' }}>
@@ -85,12 +86,14 @@ const Login = () => {
               </div>
               <span className="font-display text-lg font-bold text-white">CivicSpot</span>
             </div>
+            <p className="text-teal-light text-xs font-semibold tracking-[0.16em] uppercase mb-3">Citizen account</p>
             <h1 className="text-3xl font-display font-extrabold text-white mb-2">Welcome back</h1>
-            <p className="text-slate-500 text-sm">Sign in to continue to your dashboard</p>
+            <p className="text-slate-400 text-sm">Sign in to report issues and follow your community’s progress.</p>
           </div>
 
           {error && (
             <div className="mb-6 p-4 rounded-xl flex items-start gap-3 animate-shake"
+              role="alert"
               style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)' }}>
               <p className="text-sm text-red-300">{error}</p>
             </div>
@@ -98,9 +101,9 @@ const Login = () => {
 
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-sm font-medium text-slate-400 mb-2">Email Address</label>
+              <label htmlFor="login-email" className="block text-sm font-medium text-slate-300 mb-2">Email address</label>
               <input
-                name="email" type="email" required
+                id="login-email" name="email" type="email" required autoComplete="email"
                 value={formData.email} onChange={handleChange}
                 placeholder="you@example.com"
                 className="input-field"
@@ -108,16 +111,17 @@ const Login = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-400 mb-2">Password</label>
+              <label htmlFor="login-password" className="block text-sm font-medium text-slate-300 mb-2">Password</label>
               <div className="relative">
                 <input
-                  name="password" type={showPassword ? 'text' : 'password'} required
+                  id="login-password" name="password" type={showPassword ? 'text' : 'password'} required autoComplete="current-password"
                   value={formData.password} onChange={handleChange}
                   placeholder="••••••••"
                   className="input-field !pr-12"
                 />
                 <button type="button" onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 hover:text-white transition">
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-white transition">
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
@@ -141,7 +145,7 @@ const Login = () => {
             </button>
           </form>
 
-          <div className="mt-8 flex items-center gap-4">
+          <div className="mt-7 flex items-center gap-4">
             <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.06)' }} />
             <span className="text-slate-600 text-xs">OR</span>
             <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.06)' }} />

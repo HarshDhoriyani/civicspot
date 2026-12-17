@@ -118,8 +118,8 @@ const Register = () => {
         <div className="hero-glow w-[400px] h-[400px] bg-amber-glow/10 bottom-[-100px] right-[-100px] animate-float" />
         <div className="absolute inset-0 bg-grid-pattern bg-[size:60px_60px] opacity-10 pointer-events-none" />
 
-      <div className="max-w-md w-full relative z-10 animate-fade-up">
-        <div className="glass-strong rounded-3xl p-8 shadow-2xl border border-white/10 relative overflow-hidden">
+      <div className="max-w-2xl w-full relative z-10 animate-fade-up">
+      <div className="glass-strong rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/10 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-teal-glow/50 to-transparent" />
 
           <div className="text-center mb-8">
@@ -129,22 +129,24 @@ const Register = () => {
               </div>
               <span className="font-display text-xl font-bold text-white">CivicSpot</span>
             </div>
+            <p className="text-teal-light text-xs font-semibold tracking-[0.16em] uppercase mb-3">Citizen account</p>
             <h2 className="text-3xl font-display font-bold text-white">
-              Join CivicSpot
+              Create your account
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              Create your account and start making a difference
+              Join your community and start making a difference.
             </p>
           </div>
 
-          <form className="space-y-5" onSubmit={handleSubmit}>
+          <form className="space-y-4" onSubmit={handleSubmit}>
             {error && (
-              <div className="bg-red-500/10 border border-red-500/30 p-4 rounded-xl flex items-start gap-3 animate-shake">
+              <div role="alert" className="bg-red-500/10 border border-red-500/30 p-4 rounded-xl flex items-start gap-3 animate-shake">
                 <p className="text-sm text-red-300">{error}</p>
               </div>
             )}
 
-            <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="sm:col-span-2">
               <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
                 Full Name
               </label>
@@ -154,6 +156,7 @@ const Register = () => {
                   name="name"
                   type="text"
                   required
+                  autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
                   className="input-field"
@@ -172,6 +175,7 @@ const Register = () => {
                   name="email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   className="input-field"
@@ -190,6 +194,7 @@ const Register = () => {
                   name="phone"
                   type="tel"
                   required
+                  autoComplete="tel"
                   value={formData.phone}
                   onChange={handleChange}
                   className="input-field"
@@ -209,6 +214,7 @@ const Register = () => {
                   name="password"
                   type={showPassword ? 'text' : 'password'}
                   required
+                  autoComplete="new-password"
                   value={formData.password}
                   onChange={handleChange}
                   className="input-field !pr-12"
@@ -250,6 +256,7 @@ const Register = () => {
                   name="confirmPassword"
                   type={showConfirmPassword ? 'text' : 'password'}
                   required
+                  autoComplete="new-password"
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   className="input-field !pr-12"
@@ -268,12 +275,13 @@ const Register = () => {
                 <p className="mt-2 text-xs text-red-400">Passwords don't match</p>
               )}
             </div>
+            </div>
 
             <div className="pt-2">
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full btn-primary py-3 text-base shadow-[0_0_30px_rgba(20,184,166,0.25)] hover:shadow-[0_0_50px_rgba(20,184,166,0.4)]"
+                className="w-full btn-primary py-3.5 text-sm shadow-[0_0_30px_rgba(20,184,166,0.25)] hover:shadow-[0_0_50px_rgba(20,184,166,0.4)]"
               >
                 {loading ? (
                   <>
@@ -303,13 +311,16 @@ const Register = () => {
             </div>
           </div>
 
-          <div className="text-center">
+          <div className="text-center space-y-3">
             <Link
               to="/login"
               className="inline-flex items-center text-sm font-semibold text-teal-light hover:text-teal-glow transition group"
             >
               Sign in instead
               <span className="ml-1 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-transform">→</span>
+            </Link>
+            <Link to="/admin-register" className="block text-xs text-slate-500 hover:text-amber-light transition">
+              Government official? Create an official account
             </Link>
           </div>
         </div>

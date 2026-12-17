@@ -50,14 +50,7 @@ const HOW_IT_WORKS = [
 
 const Home = () => {
   const { isAuthenticated } = useAuth();
-  const [scrollY, setScrollY] = useState(0);
   const [statsState, setStatsState] = useState({ status: 'loading', data: null });
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -86,117 +79,119 @@ const Home = () => {
     <div className="min-h-screen bg-civic-950 relative overflow-x-hidden">
 
       {/* ── HERO ─────────────────────────────── */}
-      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
-        {/* Animated gradient orbs */}
-        <div style={{ transform: `translateY(${scrollY * 0.2}px)` }}
-          className="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-teal-glow/20 blur-[120px] pointer-events-none" />
-        <div style={{ transform: `translateY(${scrollY * 0.12}px)` }}
-          className="absolute bottom-0 right-[-10%] w-[500px] h-[500px] rounded-full bg-amber-glow/12 blur-[100px] pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-civic-800/30 blur-[150px] pointer-events-none" />
-
-        {/* Grid lines */}
+      <section className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)`,
-            backgroundSize: '80px 80px'
+            backgroundImage: 'radial-gradient(ellipse at 18% 20%, rgba(20,184,166,0.14), transparent 38%), radial-gradient(ellipse at 88% 75%, rgba(74,127,212,0.12), transparent 36%)'
+          }} />
+        <div className="absolute inset-0 pointer-events-none opacity-30"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
+            backgroundSize: '64px 64px'
           }} />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          {/* Pill badge */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-teal-glow/30 bg-teal-glow/8 backdrop-blur-sm mb-10 animate-fade-up stagger-1">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-glow opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-glow"></span>
-            </span>
-            <span className="text-teal-light text-sm font-semibold tracking-wide">Live Community Platform</span>
-          </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-20 md:py-28 lg:py-32 grid lg:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-20 items-center">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-teal-glow/25 bg-teal-glow/[0.08] mb-8">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-light" />
+              <span className="text-teal-light text-xs font-semibold tracking-[0.12em] uppercase">A clearer path to local change</span>
+            </div>
 
-          {/* Headline */}
-          <h1 className="text-6xl md:text-8xl font-display font-extrabold text-white leading-[1.05] mb-7 animate-fade-up stagger-2">
-            Your City.
-            <br />
-            <span style={{
-              background: 'linear-gradient(135deg, #2dd4bf 0%, #14b8a6 35%, #4a7fd4 70%, #f59e0b 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text'
-            }}>
-              Your Voice.
-            </span>
-          </h1>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold text-white leading-[1.04] tracking-tight mb-7">
+              Make your city
+              <span className="block text-gradient mt-2">work better.</span>
+            </h1>
 
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-12 animate-fade-up stagger-3">
-            CivicSpot turns frustrated citizens into empowered change-makers.
-            Report issues in your community, track real-time progress, and watch your neighborhood transform — together.
-          </p>
+            <p className="text-base sm:text-lg text-slate-400 max-w-xl leading-8 mb-9">
+              Report local issues, follow their progress, and help your community focus on what needs attention.
+            </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up stagger-4">
+            <div className="flex flex-col sm:flex-row gap-3">
             {isAuthenticated ? (
               <>
                 <Link to="/report"
-                  className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-base text-white overflow-hidden"
-                  style={{ background: 'linear-gradient(135deg, #14b8a6, #0d9488)', boxShadow: '0 0 40px rgba(20,184,166,0.35)' }}
+                  className="group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl font-semibold text-sm text-white transition-all hover:-translate-y-0.5"
+                  style={{ background: 'linear-gradient(135deg, #14b8a6, #0d9488)', boxShadow: '0 10px 30px rgba(20,184,166,0.2)' }}
                 >
-                  <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Report an Issue
+                  Report a local issue <span aria-hidden="true">→</span>
                 </Link>
                 <Link to="/issues"
-                  className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-base text-slate-300 border border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-all"
+                  className="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-200 border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/20 transition-all"
                 >
-                  Browse Issues →
+                  Browse community issues
                 </Link>
               </>
             ) : (
               <>
                 <Link to="/register"
-                  className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-base text-white overflow-hidden"
-                  style={{ background: 'linear-gradient(135deg, #14b8a6, #0d9488)', boxShadow: '0 0 40px rgba(20,184,166,0.35)' }}
+                  className="group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl font-semibold text-sm text-white transition-all hover:-translate-y-0.5"
+                  style={{ background: 'linear-gradient(135deg, #14b8a6, #0d9488)', boxShadow: '0 10px 30px rgba(20,184,166,0.2)' }}
                 >
-                  <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  Get Started — It's Free
-                  <span className="text-white/70">→</span>
+                  Join your community <span aria-hidden="true">→</span>
                 </Link>
                 <Link to="/issues"
-                  className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-base text-slate-300 border border-white/10 bg-white/5 hover:bg-white/10 hover:text-white transition-all"
+                  className="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-200 border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/20 transition-all"
                 >
-                  View Live Issues
+                  Explore reported issues
                 </Link>
               </>
             )}
+            </div>
+            <p className="mt-6 text-xs text-slate-500">A simple way for residents and local teams to stay connected.</p>
           </div>
 
-          {/* Trust indicators */}
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-6 text-slate-500 text-sm animate-fade-up stagger-5">
-            <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-green-500" /> Free to use</span>
-            <span className="text-white/10">|</span>
-            <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-green-500" /> No download needed</span>
-            <span className="text-white/10">|</span>
-            <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-green-500" /> Government verified</span>
+          <div className="relative max-w-xl w-full mx-auto lg:ml-auto">
+            <div className="absolute -inset-6 rounded-[2rem] bg-teal-glow/[0.06] blur-2xl" />
+            <div className="relative rounded-3xl border border-white/10 bg-civic-900/80 backdrop-blur-xl shadow-2xl overflow-hidden">
+              <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.07]">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">CivicSpot</p>
+                  <h2 className="text-lg font-display font-bold text-white mt-1">From report to resolution</h2>
+                </div>
+                <span className="text-xs text-teal-light border border-teal-glow/20 bg-teal-glow/[0.08] px-3 py-1.5 rounded-full">Community-led</span>
+              </div>
+              <div className="p-6 sm:p-8">
+                <div className="space-y-0">
+                  {[
+                    { number: '01', title: 'Report the issue', detail: 'Add a description, location, and photo.', tone: 'bg-teal-glow/15' },
+                    { number: '02', title: 'Build visibility', detail: 'Neighbors can find and support reports.', tone: 'bg-civic-400/15' },
+                    { number: '03', title: 'Track progress', detail: 'See status updates from local officials.', tone: 'bg-amber-glow/15' },
+                  ].map((step, index) => (
+                    <div key={step.number} className="relative flex gap-4 pb-7 last:pb-0">
+                      {index < 2 && <span className="absolute left-[17px] top-9 bottom-0 w-px bg-gradient-to-b from-white/20 to-white/[0.04]" />}
+                      <span className={`relative z-10 w-9 h-9 shrink-0 rounded-xl ${step.tone} border border-white/10 flex items-center justify-center text-[11px] font-bold text-white`}>
+                        {step.number}
+                      </span>
+                      <div className="pt-0.5">
+                        <h3 className="text-sm font-semibold text-white">{step.title}</h3>
+                        <p className="text-xs text-slate-500 leading-relaxed mt-1">{step.detail}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-8 pt-5 border-t border-white/[0.07] flex items-center justify-between">
+                  <span className="text-xs text-slate-500">Local insight. Visible progress.</span>
+                  <Link to="/issues" className="text-xs font-semibold text-teal-light hover:text-white transition-colors">
+                    See community reports <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-600 animate-bounce">
-          <span className="text-xs tracking-widest uppercase">Scroll</span>
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
         </div>
       </section>
 
       {/* ── STATS BAND ───────────────────────── */}
-      <section className="relative py-20 border-y border-white/5" style={{ background: 'linear-gradient(180deg, rgba(10,17,32,0) 0%, rgba(10,17,32,0.8) 50%, rgba(10,17,32,0) 100%)' }}>
+      <section className="relative py-12 md:py-16 border-b border-white/[0.06] bg-civic-900/35">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07]">
             {statsState.status === 'ready' ? (
               STATS.map(({ key, label, color }) => (
-                <div key={label} className="text-center group">
-                  <div className="text-4xl md:text-5xl font-display font-extrabold mb-2" style={{ color }}>
+                <div key={label} className="text-center bg-civic-950/90 px-4 py-6 md:py-8 group">
+                  <div className="text-3xl md:text-4xl font-display font-extrabold mb-2 transition-transform group-hover:-translate-y-0.5" style={{ color }}>
                     {statsState.data[key].toLocaleString()}
                   </div>
-                  <div className="text-slate-500 text-sm font-medium uppercase tracking-wider">{label}</div>
+                  <div className="text-slate-500 text-[10px] md:text-xs font-semibold uppercase tracking-[0.14em]">{label}</div>
                 </div>
               ))
             ) : (
@@ -211,30 +206,27 @@ const Home = () => {
       </section>
 
       {/* ── FEATURES ─────────────────────────── */}
-      <section className="relative py-32">
+      <section className="relative py-20 md:py-28">
         <div className="absolute right-0 top-0 w-96 h-96 bg-teal-glow/5 rounded-full blur-[100px] pointer-events-none" />
         <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-20">
-            <p className="text-teal-light font-semibold text-sm tracking-widest uppercase mb-4">Why CivicSpot</p>
-            <h2 className="text-4xl md:text-5xl font-display font-extrabold text-white mb-5">
-              Built for real impact
+          <div className="text-center mb-14 md:mb-16">
+            <p className="text-teal-light font-semibold text-xs tracking-[0.18em] uppercase mb-4">Why CivicSpot</p>
+            <h2 className="text-3xl md:text-5xl font-display font-extrabold text-white mb-5">
+              Better civic conversations.
             </h2>
             <p className="text-slate-400 text-lg max-w-xl mx-auto">
               Every feature is designed to close the gap between citizens and their local government.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {FEATURES.map(({ title, desc, gradient, border, glow }) => (
+          <div className="grid sm:grid-cols-2 gap-4">
+            {FEATURES.map(({ title, desc, gradient, border }) => (
               <div key={title}
-                className={`relative p-8 rounded-3xl border ${border} bg-gradient-to-br ${gradient} backdrop-blur-sm group cursor-default transition-all duration-500 hover:scale-[1.02]`}
-                style={{ boxShadow: `0 0 0 0 ${glow}`, transition: 'box-shadow 0.4s, transform 0.4s' }}
-                onMouseEnter={e => e.currentTarget.style.boxShadow = `0 0 40px 0 ${glow}`}
-                onMouseLeave={e => e.currentTarget.style.boxShadow = `0 0 0 0 ${glow}`}
+                className={`relative p-6 md:p-7 rounded-2xl border ${border} bg-gradient-to-br ${gradient} backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-white/20`}
               >
-                <div className="w-10 h-1 rounded-full bg-teal-glow/70 mb-6" />
-                <h3 className="text-xl font-display font-bold text-white mb-3">{title}</h3>
-                <p className="text-slate-400 leading-relaxed">{desc}</p>
+                <span className="block w-8 h-1 rounded-full bg-teal-glow/70 mb-5" />
+                <h3 className="text-lg font-display font-bold text-white mb-2">{title}</h3>
+                <p className="text-slate-400 text-sm leading-6">{desc}</p>
               </div>
             ))}
           </div>
@@ -242,13 +234,13 @@ const Home = () => {
       </section>
 
       {/* ── HOW IT WORKS ─────────────────────── */}
-      <section className="relative py-32 border-t border-white/5">
+      <section className="relative py-20 md:py-28 border-t border-white/[0.06]">
         <div className="absolute left-0 bottom-0 w-80 h-80 bg-amber-glow/5 rounded-full blur-[80px] pointer-events-none" />
         <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-20">
-            <p className="text-amber-light font-semibold text-sm tracking-widest uppercase mb-4">The Process</p>
-            <h2 className="text-4xl md:text-5xl font-display font-extrabold text-white mb-5">
-              From report to resolved
+          <div className="text-center mb-14 md:mb-16">
+            <p className="text-amber-light font-semibold text-xs tracking-[0.18em] uppercase mb-4">The Process</p>
+            <h2 className="text-3xl md:text-5xl font-display font-extrabold text-white mb-5">
+              A simple path to action.
             </h2>
             <p className="text-slate-400 text-lg max-w-xl mx-auto">
               Four simple steps. Unlimited impact.
@@ -263,8 +255,8 @@ const Home = () => {
               {HOW_IT_WORKS.map(({ step, title, desc }) => (
                 <div key={step} className="relative text-center group">
                   <div className="relative inline-flex">
-                    <div className="w-24 h-24 rounded-3xl bg-civic-800 border border-white/10 flex flex-col items-center justify-center mx-auto mb-6 group-hover:border-teal-glow/30 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(20,184,166,0.1)]">
-                      <span className="font-display text-2xl font-bold text-teal-light">{step}</span>
+                    <div className="w-14 h-14 rounded-2xl bg-civic-800 border border-white/10 flex flex-col items-center justify-center mx-auto mb-5 group-hover:border-teal-glow/40 group-hover:bg-teal-glow/[0.08] transition-all duration-300">
+                      <span className="font-display text-sm font-bold text-teal-light">{step}</span>
                     </div>
                   </div>
                   <h3 className="text-lg font-display font-bold text-white mb-2">{title}</h3>
@@ -277,9 +269,9 @@ const Home = () => {
       </section>
 
       {/* ── CTA BANNER ───────────────────────── */}
-      <section className="relative py-32">
+      <section className="relative py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="relative rounded-[2rem] overflow-hidden p-14 text-center"
+          <div className="relative rounded-3xl overflow-hidden px-6 py-12 md:px-12 md:py-16 text-center"
             style={{
               background: 'linear-gradient(135deg, rgba(20,184,166,0.12) 0%, rgba(10,17,32,0.9) 50%, rgba(245,158,11,0.08) 100%)',
               border: '1px solid rgba(255,255,255,0.08)',
@@ -294,7 +286,7 @@ const Home = () => {
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm mb-8">
                 Join thousands of change-makers
               </div>
-              <h2 className="text-4xl md:text-6xl font-display font-extrabold text-white mb-6 leading-tight">
+              <h2 className="text-3xl md:text-5xl font-display font-extrabold text-white mb-5 leading-tight">
                 Ready to fix your city?
               </h2>
               <p className="text-slate-400 text-lg max-w-xl mx-auto mb-10">
