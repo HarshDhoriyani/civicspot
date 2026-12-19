@@ -65,6 +65,8 @@ CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 ```
 `ADMIN_ACCESS_CODE` is required only to create the first admin account through `/admin-register`. After the first admin exists, new official accounts can only be created by a signed-in admin.
+
+Authentication endpoints are rate-limited per client IP: login allows 10 requests per 15 minutes, while citizen and official registration each allow 5 requests per hour. The default in-memory limiter is local to each backend process; configure a shared rate-limit store before running multiple backend instances so limits are consistent across them.
 Start the backend server:
 ```bash
 npm start
