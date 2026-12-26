@@ -7,16 +7,10 @@ const { cloudinary } = require('../config/cloudinary');
 // @access  Private
 exports.createIssue = async (req, res) => {
   try {
-    console.log('📝 Creating issue...');
-    console.log('Body:', req.body);
-    console.log('Files:', req.files);
-    console.log('User:', req.user.id);
-
     const { title, description, category, location } = req.body;
 
     // Validate required fields
     if (!title || !description || !category || !location) {
-      console.log('❌ Missing required fields');
       return res.status(400).json({
         success: false,
         message: 'Please provide all required fields (title, description, category, location)'
@@ -27,9 +21,7 @@ exports.createIssue = async (req, res) => {
     let locationData;
     try {
       locationData = typeof location === 'string' ? JSON.parse(location) : location;
-      console.log('📍 Location parsed:', locationData);
     } catch (error) {
-      console.log('❌ Location parse error:', error);
       return res.status(400).json({
         success: false,
         message: 'Invalid location format'
@@ -43,7 +35,6 @@ exports.createIssue = async (req, res) => {
       || typeof locationData.coordinates.lat !== 'number'
       || typeof locationData.coordinates.lng !== 'number'
     ) {
-      console.log('❌ Invalid location structure');
       return res.status(400).json({
         success: false,
         message: 'Location must include address and coordinates (lat, lng)'
@@ -56,8 +47,6 @@ exports.createIssue = async (req, res) => {
       publicId: file.public_id || file.filename
     })) : [];
 
-    console.log('📸 Images:', images.length);
-
     // Create issue
     const issue = await Issue.create({
       title,
@@ -68,8 +57,6 @@ exports.createIssue = async (req, res) => {
       reportedBy: req.user.id
     });
 
-    console.log('✅ Issue created:', issue._id);
-
     // Populate user details
     await issue.populate('reportedBy', 'name email phone');
 
@@ -79,11 +66,10 @@ exports.createIssue = async (req, res) => {
       data: issue
     });
   } catch (error) {
-    console.error('❌ Error creating issue:', error);
+    console.error('Error creating issue:', error);
     res.status(500).json({
       success: false,
-      message: 'Error creating issue',
-      error: error.message
+      message: 'Unable to create issue. Please try again later.'
     });
   }
 };
