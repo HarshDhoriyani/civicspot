@@ -8,10 +8,10 @@ export const ISSUE_CATEGORIES = [
 ];
 
 export const ISSUE_STATUS = [
-  { value: 'pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800' },
-  { value: 'in_progress', label: 'In Progress', color: 'bg-blue-100 text-blue-800' },
-  { value: 'resolved', label: 'Resolved', color: 'bg-green-100 text-green-800' },
-  { value: 'rejected', label: 'Rejected', color: 'bg-red-100 text-red-800' },
+  { value: 'pending', label: 'Pending', color: 'bg-amber-glow/10 text-amber-light' },
+  { value: 'in_progress', label: 'In Progress', color: 'bg-blue-glow/10 text-blue-light' },
+  { value: 'resolved', label: 'Resolved', color: 'bg-green-500/10 text-success' },
+  { value: 'rejected', label: 'Rejected', color: 'bg-red-500/10 text-danger' },
 ];
 
 export const ISSUE_PRIORITY = [

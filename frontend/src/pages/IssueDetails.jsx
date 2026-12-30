@@ -108,8 +108,8 @@ const IssueDetails = () => {
     return (
       <div className="min-h-screen bg-civic-950 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-display font-bold text-white">Issue not found</h2>
-          <button type="button" onClick={() => navigate('/issues')} className="mt-4 text-teal-light hover:text-teal-glow transition-colors">
+          <h2 className="text-2xl font-display font-bold text-foreground">Issue not found</h2>
+          <button type="button" onClick={() => navigate('/issues')} className="mt-4 text-teal-light hover:text-foreground transition-colors">
             ← Go back to issues
           </button>
         </div>
@@ -138,14 +138,14 @@ const IssueDetails = () => {
         <button
           type="button"
           onClick={() => navigate('/issues')}
-          className="mb-8 flex items-center text-slate-400 hover:text-white transition-colors text-sm font-medium"
+          className="mb-8 flex items-center text-secondary hover:text-foreground transition-colors text-sm font-medium"
         >
           <span className="mr-2">←</span>
           Back to Issues
         </button>
 
         {/* Main Card */}
-        <div className="glass-strong rounded-3xl shadow-2xl overflow-hidden border border-white/10">
+        <div className="glass-strong rounded-3xl shadow-2xl overflow-hidden border border-foreground/10">
           {/* Images */}
           {issue.images && issue.images.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 p-4">
@@ -166,15 +166,15 @@ const IssueDetails = () => {
             <div className="flex flex-col md:flex-row items-start justify-between gap-6 mb-8">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className={`badge ${category.color} bg-opacity-20 border border-current/20`}>
+                  <span className={`badge bg-teal-glow/10 text-teal-light border border-current/20`}>
                     {category.label}
                   </span>
-                  <span className={`badge ${status.color} bg-opacity-20 border border-current/20`}>
+                  <span className={`badge ${status.color} border border-current/20`}>
                     {status.label}
                   </span>
                 </div>
-                <h1 className="text-3xl md:text-4xl font-display font-bold text-white mb-3">{issue.title}</h1>
-                <div className="flex items-center gap-4 text-sm text-slate-400">
+                <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">{issue.title}</h1>
+                <div className="flex items-center gap-4 text-sm text-secondary">
                   <span>Reported {formatDateTime(issue.createdAt)}</span>
                   <span>By {issue.reportedBy?.name}</span>
                 </div>
@@ -189,7 +189,7 @@ const IssueDetails = () => {
                 className={`flex flex-col items-center justify-center min-w-[90px] p-4 rounded-2xl border transition-all duration-300 ${
                   isUpvoted
                     ? 'border-teal-500/50 bg-teal-500/10 text-teal-light shadow-[0_0_15px_rgba(20,184,166,0.15)]'
-                    : 'border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10 text-slate-300'
+                    : 'border-foreground/10 bg-foreground/5 hover:border-foreground/30 hover:bg-foreground/10 text-body'
                 } disabled:opacity-60 disabled:cursor-not-allowed`}
               >
                 <span className="text-sm font-semibold mb-1">{updatingUpvote ? 'Updating...' : isUpvoted ? 'Upvoted' : 'Upvote'}</span>
@@ -200,25 +200,25 @@ const IssueDetails = () => {
 
             {actionError && (
               <div className="mb-8 rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3" role="alert">
-                <p className="text-sm text-red-300">{actionError}</p>
+                <p className="text-sm text-danger">{actionError}</p>
               </div>
             )}
 
             {/* Description */}
             <div className="mb-8">
-              <h2 className="text-lg font-semibold text-white mb-3">Description</h2>
-              <p className="text-slate-300 leading-relaxed bg-white/5 border border-white/10 rounded-2xl p-5">{issue.description}</p>
+              <h2 className="text-lg font-semibold text-foreground mb-3">Description</h2>
+              <p className="text-body leading-relaxed bg-foreground/5 border border-foreground/10 rounded-2xl p-5">{issue.description}</p>
             </div>
 
             {/* Location */}
             <div className="mb-10">
-              <h2 className="text-lg font-semibold text-white mb-3">Location</h2>
-              <p className="text-slate-300 bg-white/5 border border-white/10 rounded-2xl p-5">{issue.location.address}</p>
+              <h2 className="text-lg font-semibold text-foreground mb-3">Location</h2>
+              <p className="text-body bg-foreground/5 border border-foreground/10 rounded-2xl p-5">{issue.location.address}</p>
             </div>
 
             {/* Comments Section */}
-            <div className="border-t border-white/10 pt-8 mt-8">
-              <h2 className="text-xl font-display font-bold text-white mb-6">
+            <div className="border-t border-foreground/10 pt-8 mt-8">
+              <h2 className="text-xl font-display font-bold text-foreground mb-6">
                 Discussion ({issue.comments?.length || 0})
               </h2>
 
@@ -234,7 +234,7 @@ const IssueDetails = () => {
                     maxLength={500}
                   />
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs text-slate-500">{commentText.length}/500</span>
+                    <span className="text-xs text-muted">{commentText.length}/500</span>
                     <button
                       type="submit"
                       disabled={!commentText.trim() || submittingComment}
@@ -250,22 +250,22 @@ const IssueDetails = () => {
               <div className="space-y-4">
                 {issue.comments && issue.comments.length > 0 ? (
                   issue.comments.map((comment, index) => (
-                    <div key={index} className="flex gap-4 p-5 bg-white/5 border border-white/5 rounded-2xl transition-all duration-300 hover:bg-white/10">
+                    <div key={index} className="flex gap-4 p-5 bg-foreground/5 border border-foreground/5 rounded-2xl transition-all duration-300 hover:bg-foreground/10">
                       <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-glow to-civic-500 flex items-center justify-center text-white font-bold shrink-0 shadow-lg">
                         {comment.user?.name?.charAt(0).toUpperCase()}
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <span className="font-semibold text-white">{comment.user?.name}</span>
-                          <span className="text-xs text-slate-500">• {getTimeAgo(comment.createdAt)}</span>
+                          <span className="font-semibold text-foreground">{comment.user?.name}</span>
+                          <span className="text-xs text-muted">• {getTimeAgo(comment.createdAt)}</span>
                         </div>
-                        <p className="text-slate-300 text-sm leading-relaxed">{comment.text}</p>
+                        <p className="text-body text-sm leading-relaxed">{comment.text}</p>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-10 bg-white/5 border border-white/10 rounded-2xl">
-                    <p className="text-slate-400">No comments yet. Be the first to start the discussion!</p>
+                  <div className="text-center py-10 bg-foreground/5 border border-foreground/10 rounded-2xl">
+                    <p className="text-secondary">No comments yet. Be the first to start the discussion!</p>
                   </div>
                 )}
               </div>

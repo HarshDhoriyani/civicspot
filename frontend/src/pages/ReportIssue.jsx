@@ -287,8 +287,8 @@ const ReportIssue = () => {
         <div className="hero-glow w-[500px] h-[500px] bg-teal-glow/15 top-1/4 left-1/4 animate-pulse-glow" />
         <div className="text-center relative z-10 glass-strong p-12 rounded-3xl animate-fade-up">
           <div className="w-12 h-1 rounded-full bg-green-400 mx-auto mb-6" />
-          <h2 className="text-3xl font-display font-bold text-white mb-4">Issue Reported Successfully!</h2>
-          <p className="text-slate-400">Redirecting to issues page...</p>
+          <h2 className="text-3xl font-display font-bold text-foreground mb-4">Issue Reported Successfully!</h2>
+          <p className="text-secondary">Redirecting to issues page...</p>
         </div>
       </div>
     );
@@ -305,22 +305,22 @@ const ReportIssue = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-glow/10 border border-teal-glow/20 text-teal-light text-xs font-semibold mb-4">
             Create Report
           </div>
-          <h1 className="text-4xl font-display font-bold text-white">Report an Issue</h1>
-          <p className="text-slate-400 mt-3 max-w-2xl mx-auto">Help improve your community by providing details about the local issue.</p>
+          <h1 className="text-4xl font-display font-bold text-foreground">Report an Issue</h1>
+          <p className="text-secondary mt-3 max-w-2xl mx-auto">Help improve your community by providing details about the local issue.</p>
         </div>
 
         {/* Form Card */}
-        <div className="glass-strong rounded-3xl p-8 md:p-10 shadow-2xl border border-white/10 animate-fade-up stagger-1">
+        <div className="glass-strong rounded-3xl p-8 md:p-10 shadow-2xl border border-foreground/10 animate-fade-up stagger-1">
           <form onSubmit={handleSubmit} className="space-y-8">
             {error && (
               <div className="bg-red-500/10 border border-red-500/30 p-4 rounded-xl flex items-start gap-3 animate-shake">
-                <p className="text-sm text-red-300">{error}</p>
+                <p className="text-sm text-danger">{error}</p>
               </div>
             )}
 
             {/* Category Selection */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-4">
+              <label className="block text-sm font-medium text-body mb-4">
                 Select Category *
               </label>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -331,8 +331,8 @@ const ReportIssue = () => {
                     onClick={() => setFormData({ ...formData, category: cat.value })}
                     className={`p-5 rounded-2xl border-2 transition-all duration-300 ${
                       formData.category === cat.value
-                        ? 'border-teal-500 bg-teal-500/10 text-white shadow-[0_0_20px_rgba(20,184,166,0.15)]'
-                        : 'border-white/10 bg-white/5 text-slate-400 hover:border-white/30 hover:bg-white/10'
+                        ? 'border-teal-500 bg-teal-500/10 text-foreground shadow-[0_0_20px_rgba(20,184,166,0.15)]'
+                        : 'border-foreground/10 bg-foreground/5 text-secondary hover:border-foreground/30 hover:bg-foreground/10'
                     }`}
                   >
                     <span className={`block w-3 h-3 rounded-full mx-auto mb-3 ${cat.color}`} />
@@ -345,7 +345,7 @@ const ReportIssue = () => {
             {/* Title & Description Grid */}
             <div className="space-y-6">
               <div>
-                <label htmlFor="title" className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="title" className="block text-sm font-medium text-body mb-2">
                   Issue Title *
                 </label>
                 <input
@@ -359,12 +359,12 @@ const ReportIssue = () => {
                   placeholder="e.g., Broken streetlight on Main Road"
                 />
                 <div className="flex justify-end mt-1">
-                  <span className="text-xs text-slate-500">{formData.title.length}/100</span>
+                  <span className="text-xs text-muted">{formData.title.length}/100</span>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="description" className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="description" className="block text-sm font-medium text-body mb-2">
                   Description *
                 </label>
                 <textarea
@@ -378,14 +378,14 @@ const ReportIssue = () => {
                   placeholder="Provide detailed information about the issue..."
                 />
                 <div className="flex justify-end mt-1">
-                  <span className="text-xs text-slate-500">{formData.description.length}/1000</span>
+                  <span className="text-xs text-muted">{formData.description.length}/1000</span>
                 </div>
               </div>
             </div>
 
             {/* Location */}
             <div>
-              <label htmlFor="address" className="block text-sm font-medium text-slate-300 mb-2">
+              <label htmlFor="address" className="block text-sm font-medium text-body mb-2">
                 Location *
               </label>
               <div className="flex flex-col sm:flex-row gap-3">
@@ -420,15 +420,15 @@ const ReportIssue = () => {
 
             {/* Image Upload */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-3">
+              <label className="block text-sm font-medium text-body mb-3">
                 Upload Photos (Max 5)
               </label>
               
               <div className="mb-4">
-                <label className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-white/20 rounded-2xl bg-white/5 cursor-pointer hover:border-teal-500/50 hover:bg-teal-500/5 transition-all duration-300 group">
-                  <span className="w-10 h-10 mb-3 rounded-full border border-white/20 flex items-center justify-center text-2xl text-slate-300 group-hover:border-teal-400/50 transition-colors">+</span>
-                  <span className="text-sm font-medium text-slate-300">Click to upload images</span>
-                  <span className="text-xs text-slate-500 mt-1">PNG, JPG up to 5MB each</span>
+                <label className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-foreground/20 rounded-2xl bg-foreground/5 cursor-pointer hover:border-teal-500/50 hover:bg-teal-500/5 transition-all duration-300 group">
+                  <span className="w-10 h-10 mb-3 rounded-full border border-foreground/20 flex items-center justify-center text-2xl text-body group-hover:border-teal-400/50 transition-colors">+</span>
+                  <span className="text-sm font-medium text-body">Click to upload images</span>
+                  <span className="text-xs text-muted mt-1">PNG, JPG up to 5MB each</span>
                   <input
                     type="file"
                     multiple
@@ -443,7 +443,7 @@ const ReportIssue = () => {
               {imagePreviews.length > 0 && (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                   {imagePreviews.map((preview, index) => (
-                    <div key={index} className="relative group rounded-xl overflow-hidden border border-white/10">
+                    <div key={index} className="relative group rounded-xl overflow-hidden border border-foreground/10">
                       <img
                         src={preview}
                         alt={`Preview ${index + 1}`}
@@ -498,8 +498,8 @@ const ReportIssue = () => {
 
         {/* Info Box */}
         <div className="mt-8 bg-blue-500/10 border border-blue-500/20 rounded-2xl p-6 backdrop-blur-sm animate-fade-up stagger-2">
-          <h3 className="font-semibold text-blue-400 mb-3">Tips for a great report:</h3>
-          <ul className="text-sm text-slate-300 space-y-2 ml-7 list-disc marker:text-blue-500/50">
+          <h3 className="font-semibold text-blue-light mb-3">Tips for a great report:</h3>
+          <ul className="text-sm text-body space-y-2 ml-7 list-disc marker:text-blue-500/50">
             <li>Be specific and clear in your description to help authorities understand the urgency.</li>
             <li>Include multiple clear photos from different angles.</li>
             <li>Ensure the location is as accurate as possible (use the location button).</li>

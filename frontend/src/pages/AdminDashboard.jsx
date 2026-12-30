@@ -87,9 +87,9 @@ const AdminDashboard = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-glow/10 border border-amber-glow/20 text-amber-light text-xs font-semibold mb-4">
             Government Portal
           </div>
-          <h1 className="text-4xl font-display font-bold text-white">Admin Dashboard</h1>
-          <p className="text-slate-400 mt-2">Manage and resolve community issues</p>
-          <Link to="/admin-register" className="inline-flex mt-4 text-sm font-semibold text-teal-light hover:text-teal-glow transition-colors">
+          <h1 className="text-4xl font-display font-bold text-foreground">Admin Dashboard</h1>
+          <p className="text-secondary mt-2">Manage and resolve community issues</p>
+          <Link to="/admin-register" className="inline-flex mt-4 text-sm font-semibold text-teal-light hover:text-foreground transition-colors">
             Register an official account
           </Link>
         </div>
@@ -101,91 +101,91 @@ const AdminDashboard = () => {
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
           <div className="stat-card">
-            <div className="text-3xl font-display font-bold text-white">{stats.total}</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.total}</div>
             <div className="text-xs font-semibold text-teal-light mt-1 uppercase tracking-wider">Total Issues</div>
           </div>
           
           <div className="stat-card">
             <div className="absolute top-0 left-0 right-0 h-1 bg-amber-500/50" />
-            <div className="text-3xl font-display font-bold text-white">{stats.pending}</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.pending}</div>
             <div className="text-xs font-semibold text-amber-light mt-1 uppercase tracking-wider">Pending</div>
           </div>
           
           <div className="stat-card">
             <div className="absolute top-0 left-0 right-0 h-1 bg-blue-500/50" />
-            <div className="text-3xl font-display font-bold text-white">{stats.inProgress}</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.inProgress}</div>
             <div className="text-xs font-semibold text-blue-light mt-1 uppercase tracking-wider">In Progress</div>
           </div>
           
           <div className="stat-card">
             <div className="absolute top-0 left-0 right-0 h-1 bg-green-500/50" />
-            <div className="text-3xl font-display font-bold text-white">{stats.resolved}</div>
-            <div className="text-xs font-semibold text-green-400 mt-1 uppercase tracking-wider">Resolved</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.resolved}</div>
+            <div className="text-xs font-semibold text-success mt-1 uppercase tracking-wider">Resolved</div>
           </div>
           
           <div className="stat-card">
             <div className="absolute top-0 left-0 right-0 h-1 bg-red-500/50" />
-            <div className="text-3xl font-display font-bold text-white">{stats.rejected}</div>
-            <div className="text-xs font-semibold text-red-400 mt-1 uppercase tracking-wider">Rejected</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.rejected}</div>
+            <div className="text-xs font-semibold text-danger mt-1 uppercase tracking-wider">Rejected</div>
           </div>
         </div>
 
         {/* Issues Table */}
         <div className="glass-strong rounded-2xl overflow-hidden shadow-2xl">
-          <div className="px-6 py-5 border-b border-white/10 bg-white/5">
-            <h2 className="text-lg font-semibold text-white">All Issues</h2>
+          <div className="px-6 py-5 border-b border-foreground/10 bg-foreground/5">
+            <h2 className="text-lg font-semibold text-foreground">All Issues</h2>
           </div>
           
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-white/5">
-              <thead className="bg-white/5">
+            <table className="min-w-full divide-y divide-foreground/5">
+              <thead className="bg-foreground/5">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-secondary uppercase tracking-wider">
                     Issue
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-secondary uppercase tracking-wider">
                     Category
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-secondary uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-secondary uppercase tracking-wider">
                     Reporter
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-secondary uppercase tracking-wider">
                     Date
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-secondary uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-foreground/5">
                 {issues.map((issue) => {
                   const category = getCategoryInfo(issue.category, ISSUE_CATEGORIES);
                   const status = getStatusInfo(issue.status, ISSUE_STATUS);
                   
                   return (
-                    <tr key={issue._id} className="hover:bg-white/5 transition-colors duration-200">
+                    <tr key={issue._id} className="hover:bg-foreground/5 transition-colors duration-200">
                       <td className="px-6 py-4">
-                        <Link to={`/issues/${issue._id}`} className="text-teal-light hover:text-teal-glow font-medium transition">
+                        <Link to={`/issues/${issue._id}`} className="text-teal-light hover:text-foreground font-medium transition">
                           {issue.title}
                         </Link>
                       </td>
                       <td className="px-6 py-4">
-                        <span className={`badge ${category.color} bg-opacity-20 border border-current/20`}>
+                        <span className={`badge bg-teal-glow/10 text-teal-light border border-current/20`}>
                           {category.label}
                         </span>
                       </td>
                       <td className="px-6 py-4">
-                        <span className={`badge ${status.color} bg-opacity-20 border border-current/20`}>
+                        <span className={`badge ${status.color} border border-current/20`}>
                           {status.label}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-sm text-slate-300">
+                      <td className="px-6 py-4 text-sm text-body">
                         {issue.reportedBy?.name}
                       </td>
-                      <td className="px-6 py-4 text-sm text-slate-400">
+                      <td className="px-6 py-4 text-sm text-secondary">
                         {formatDate(issue.createdAt)}
                       </td>
                       <td className="px-6 py-4">
@@ -213,18 +213,18 @@ const AdminDashboard = () => {
         {/* Status Update Modal */}
         {selectedIssue && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="glass-strong rounded-3xl shadow-2xl max-w-md w-full p-8 border border-white/10 animate-slide-in">
-              <h3 className="text-2xl font-display font-bold text-white mb-6">Update Issue Status</h3>
+            <div className="glass-strong rounded-3xl shadow-2xl max-w-md w-full p-8 border border-foreground/10 animate-slide-in">
+              <h3 className="text-2xl font-display font-bold text-foreground mb-6">Update Issue Status</h3>
               
-              <div className="mb-6 bg-white/5 rounded-xl p-4 border border-white/5">
-                <p className="text-sm text-slate-300 mb-2 flex flex-col gap-1">
-                  <span className="text-xs text-slate-500 uppercase tracking-wider">Issue</span>
-                  <span className="font-semibold text-white">{selectedIssue.title}</span>
+              <div className="mb-6 bg-foreground/5 rounded-xl p-4 border border-foreground/5">
+                <p className="text-sm text-body mb-2 flex flex-col gap-1">
+                  <span className="text-xs text-muted uppercase tracking-wider">Issue</span>
+                  <span className="font-semibold text-foreground">{selectedIssue.title}</span>
                 </p>
-                <p className="text-sm text-slate-300 flex flex-col gap-1 mt-3">
-                  <span className="text-xs text-slate-500 uppercase tracking-wider">Current Status</span>
+                <p className="text-sm text-body flex flex-col gap-1 mt-3">
+                  <span className="text-xs text-muted uppercase tracking-wider">Current Status</span>
                   <span className="inline-block mt-1">
-                    <span className="badge bg-white/10 text-white border border-white/20">
+                    <span className="badge bg-foreground/10 text-foreground border border-foreground/20">
                       {getStatusInfo(selectedIssue.status, ISSUE_STATUS).label}
                     </span>
                   </span>
@@ -233,7 +233,7 @@ const AdminDashboard = () => {
 
               <div className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">
+                  <label className="block text-sm font-medium text-body mb-2">
                     New Status
                   </label>
                   <select
@@ -242,7 +242,7 @@ const AdminDashboard = () => {
                     className="input-field appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%24%2024%22%20fill%3D%22none%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_1rem_center] bg-[length:1em]"
                   >
                     {ISSUE_STATUS.map((status) => (
-                      <option key={status.value} value={status.value} className="bg-civic-900 text-white">
+                      <option key={status.value} value={status.value}>
                         {status.label}
                       </option>
                     ))}
@@ -250,7 +250,7 @@ const AdminDashboard = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">
+                  <label className="block text-sm font-medium text-body mb-2">
                     Remarks (Optional)
                   </label>
                   <textarea

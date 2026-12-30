@@ -57,8 +57,8 @@ const MyIssues = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-glow/10 border border-teal-glow/20 text-teal-light text-xs font-semibold mb-4">
             Personal Portal
           </div>
-          <h1 className="text-4xl font-display font-bold text-white">My Reported Issues</h1>
-          <p className="text-slate-400 mt-2">Track the status of issues you've reported</p>
+          <h1 className="text-4xl font-display font-bold text-foreground">My Reported Issues</h1>
+          <p className="text-secondary mt-2">Track the status of issues you've reported</p>
         </div>
 
         {error ? (
@@ -68,40 +68,40 @@ const MyIssues = () => {
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
           <div className="stat-card">
-            <div className="text-3xl font-display font-bold text-white">{stats.total}</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.total}</div>
             <div className="text-xs font-semibold text-teal-light mt-1 uppercase tracking-wider">Total Issues</div>
           </div>
           
           <div className="stat-card">
             <div className="absolute top-0 left-0 right-0 h-1 bg-amber-500/50" />
-            <div className="text-3xl font-display font-bold text-white">{stats.pending}</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.pending}</div>
             <div className="text-xs font-semibold text-amber-light mt-1 uppercase tracking-wider">Pending</div>
           </div>
           
           <div className="stat-card">
             <div className="absolute top-0 left-0 right-0 h-1 bg-blue-500/50" />
-            <div className="text-3xl font-display font-bold text-white">{stats.inProgress}</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.inProgress}</div>
             <div className="text-xs font-semibold text-blue-light mt-1 uppercase tracking-wider">In Progress</div>
           </div>
           
           <div className="stat-card">
             <div className="absolute top-0 left-0 right-0 h-1 bg-green-500/50" />
-            <div className="text-3xl font-display font-bold text-white">{stats.resolved}</div>
-            <div className="text-xs font-semibold text-green-400 mt-1 uppercase tracking-wider">Resolved</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.resolved}</div>
+            <div className="text-xs font-semibold text-success mt-1 uppercase tracking-wider">Resolved</div>
           </div>
           
           <div className="stat-card">
             <div className="absolute top-0 left-0 right-0 h-1 bg-red-500/50" />
-            <div className="text-3xl font-display font-bold text-white">{stats.rejected}</div>
-            <div className="text-xs font-semibold text-red-400 mt-1 uppercase tracking-wider">Rejected</div>
+            <div className="text-3xl font-display font-bold text-foreground">{stats.rejected}</div>
+            <div className="text-xs font-semibold text-danger mt-1 uppercase tracking-wider">Rejected</div>
           </div>
         </div>
 
         {/* Issues List */}
         {issues.length === 0 ? (
-          <div className="glass-strong rounded-3xl shadow-2xl p-12 text-center border border-white/10">
-            <h3 className="text-2xl font-display font-bold text-white mb-3">No Issues Reported Yet</h3>
-            <p className="text-slate-400 mb-8 max-w-md mx-auto">Start making a difference in your community by reporting your first issue!</p>
+          <div className="glass-strong rounded-3xl shadow-2xl p-12 text-center border border-foreground/10">
+            <h3 className="text-2xl font-display font-bold text-foreground mb-3">No Issues Reported Yet</h3>
+            <p className="text-secondary mb-8 max-w-md mx-auto">Start making a difference in your community by reporting your first issue!</p>
             <Link
               to="/report"
               className="btn-primary inline-flex py-3 px-8"
@@ -118,7 +118,7 @@ const MyIssues = () => {
               type="button"
               onClick={() => handlePageChange(page - 1)}
               disabled={page === 1}
-              className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-slate-300 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 bg-foreground/5 border border-foreground/10 rounded-lg text-body hover:bg-foreground/10 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Previous
             </button>
@@ -129,8 +129,8 @@ const MyIssues = () => {
                 onClick={() => handlePageChange(index + 1)}
                 className={`w-10 h-10 rounded-lg text-sm font-semibold ${
                   page === index + 1
-                    ? 'bg-teal-600 text-white'
-                    : 'bg-white/5 border border-white/10 text-slate-300'
+                    ? 'bg-teal-700 text-white'
+                    : 'bg-foreground/5 border border-foreground/10 text-body'
                 }`}
               >
                 {index + 1}
@@ -140,7 +140,7 @@ const MyIssues = () => {
               type="button"
               onClick={() => handlePageChange(page + 1)}
               disabled={page === totalPages}
-              className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-slate-300 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 bg-foreground/5 border border-foreground/10 rounded-lg text-body hover:bg-foreground/10 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Next
             </button>
