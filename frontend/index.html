@@ -2,6 +2,18 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Apply the saved palette before stylesheets and React load.
+      const root = document.documentElement;
+      try {
+        if (localStorage.getItem('civicspot-theme') === 'light') {
+          root.classList.replace('dark', 'light');
+        }
+      } catch {
+        // Keep the default when storage is unavailable.
+      }
+      root.style.colorScheme = root.classList.contains('light') ? 'light' : 'dark';
+    </script>
     <link rel="icon" href="/civicspot.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="CivicSpot — Report community issues, track progress, and connect with local government." />

@@ -10,10 +10,10 @@ const Toast = ({ message, type = 'success', onClose, duration = 3000 }) => {
   }, [duration, onClose]);
 
   const bgColors = {
-    success: 'bg-green-500',
-    error: 'bg-red-500',
-    warning: 'bg-yellow-500',
-    info: 'bg-blue-500'
+    success: 'bg-green-700',
+    error: 'bg-red-700',
+    warning: 'bg-amber-800',
+    info: 'bg-blue-700'
   };
 
   return (

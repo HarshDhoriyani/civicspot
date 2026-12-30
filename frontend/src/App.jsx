@@ -16,7 +16,7 @@ import NotFound from './pages/NotFound';
 
 function App() {
   return (
-    <div className="flex flex-col min-h-screen bg-civic-950 text-white font-sans selection:bg-teal-glow/30">
+    <div className="flex flex-col min-h-screen bg-civic-950 text-foreground font-sans selection:bg-teal-glow/30">
       <Navbar />
       <main className="grow">
         <Routes>

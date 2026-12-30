@@ -1,26 +1,34 @@
-import { createContext, useEffect, useContext } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
+import { ThemeContext } from './useTheme';
 
-const ThemeContext = createContext();
-
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within ThemeProvider');
-  }
-  return context;
-};
+const STORAGE_KEY = 'civicspot-theme';
 
 export const ThemeProvider = ({ children }) => {
-  useEffect(() => {
-    // Force dark mode always
-    document.documentElement.classList.add('dark');
-    localStorage.setItem('theme', 'dark');
-  }, []);
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains('light') ? 'light' : 'dark'
+  );
 
-  const value = {
-    isDarkMode: true, // Always true
-    toggleTheme: () => {}, // Empty function (does nothing)
-  };
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('light', theme === 'light');
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      // The switch still works for this session without storage.
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(
+    () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
+    []
+  );
+
+  const value = useMemo(
+    () => ({ theme, isDarkMode: theme === 'dark', toggleTheme }),
+    [theme, toggleTheme]
+  );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
