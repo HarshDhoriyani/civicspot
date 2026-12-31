@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { formatDate, getCategoryInfo, getStatusInfo } from '../../utils/helpers';
 import { ISSUE_CATEGORIES, ISSUE_STATUS } from '../../utils/constants';
 
 const IssueCard = ({ issue }) => {
+  const { search } = useLocation();
   const category = getCategoryInfo(issue.category, ISSUE_CATEGORIES);
   const status = getStatusInfo(issue.status, ISSUE_STATUS);
 
   return (
-    <Link to={`/issues/${issue._id}`} className="block group h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-civic-950">
+    <Link to={`/issues/${issue._id}`} state={{ boardSearch: search }} className="block group h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-light focus-visible:ring-offset-2 focus-visible:ring-offset-civic-950">
       <div className="h-full flex flex-col rounded-2xl overflow-hidden border border-foreground/[0.07] bg-civic-800/55 backdrop-blur transition-all duration-300 group-hover:-translate-y-1 group-hover:border-teal-glow/30 group-hover:shadow-2xl">
         <div className="relative h-44 shrink-0 overflow-hidden bg-linear-to-br from-civic-800 to-civic-900">
           {issue.images?.length > 0 ? (

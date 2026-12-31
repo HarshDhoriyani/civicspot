@@ -2,9 +2,9 @@ import api from './api';
 
 const issueService = {
   // Get all issues with filters
-  getAllIssues: async (filters = {}) => {
+  getAllIssues: async (filters = {}, signal) => {
     const queryParams = new URLSearchParams(filters).toString();
-    const response = await api.get(`/issues?${queryParams}`);
+    const response = await api.get(`/issues?${queryParams}`, { signal });
     return response.data;
   },
 

@@ -1,51 +1,70 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import IssueList from '../components/issues/IssueList';
 import IssueFilter from '../components/issues/IssueFilter';
 import issueService from '../services/issueService';
-import RequestError from '../components/common/RequestError';
-import { Link } from 'react-router-dom';
+import { ISSUE_CATEGORIES, ISSUE_STATUS } from '../utils/constants';
+import { Link, useSearchParams } from 'react-router-dom';
+
+function readFilters(params) {
+  const category = params.get('category');
+  const status = params.get('status');
+  const page = Number(params.get('page'));
+  return {
+    category: ISSUE_CATEGORIES.some(item => item.value === category) ? category : '',
+    status: ISSUE_STATUS.some(item => item.value === status) ? status : '',
+    search: params.get('search') || '',
+    page: Number.isSafeInteger(page) && page > 0 ? page : 1,
+  };
+}
 
 const Dashboard = () => {
-  const [issues, setIssues] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [filters, setFilters] = useState({
-    category: '',
-    status: '',
-    search: '',
-    page: 1,
-    limit: 9
-  });
-  const [totalPages, setTotalPages] = useState(1);
+  const [params, setParams] = useSearchParams();
+  const filters = useMemo(() => readFilters(params), [params]);
+  const [result, setResult] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const loading = result?.filters !== filters || result?.retry !== retry;
+  const { issues, error, totalPages } = loading ? {} : result;
 
   useEffect(() => {
-    fetchIssues();
-  }, [filters]);
+    const controller = new AbortController();
+    const { signal } = controller;
+    const timer = setTimeout(async () => {
+      try {
+        const response = await issueService.getAllIssues({ ...filters, limit: 9 }, signal);
+        if (signal.aborted) return;
+        const lastPage = Math.max(1, response.pages);
+        if (filters.page > lastPage) {
+          const corrected = new URLSearchParams(params);
+          corrected.set('page', String(lastPage));
+          setParams(corrected, { replace: true });
+          return;
+        }
+        setResult({ filters, retry, issues: response.data, totalPages: lastPage });
+      } catch {
+        if (!signal.aborted) {
+          setResult({ filters, retry, error: 'We couldn’t retrieve community issues. Check your connection and try again.' });
+        }
+      }
+    }, filters.search ? 300 : 0);
 
-  const fetchIssues = async() => {
-    setLoading(true);
-    setError('');
-    try {
-        const response = await issueService.getAllIssues(filters);
-        setIssues(response.data);
-        setTotalPages(response.pages);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [filters, params, retry, setParams]);
+
+  const handleFilterChange = (next) => {
+    const query = new URLSearchParams();
+    for (const key of ['category', 'status', 'search']) {
+      if (next[key]) query.set(key, next[key]);
     }
-    catch (error) {
-        console.error('Error fetching issues: ', error);
-        setError('We couldn’t retrieve community issues. Check your connection and try again.');
-    }
-    finally {
-        setLoading(false);
-    }
+    if (next.page > 1) query.set('page', String(next.page));
+    setParams(query, { replace: next.search !== filters.search });
   };
 
-  const handleFilterChange = (newFilters) => {
-    setFilters(newFilters);
-  };
-
-  const handlePageChange = (newPage) => {
-    setFilters({...filters, page: newPage});
-    window.scrollTo({top: 0, behavior: 'smooth'});
+  const handlePageChange = (page) => {
+    handleFilterChange({ ...filters, page });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -69,7 +88,7 @@ const Dashboard = () => {
               issues={issues}
               loading={loading}
               error={error}
-              onRetry={fetchIssues}
+              onRetry={() => setRetry(value => value + 1)}
             />
 
             {/* Pagination */}
