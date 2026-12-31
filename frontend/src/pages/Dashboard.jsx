@@ -1,3 +1,4 @@
+import IssuePagination from '../components/issues/IssuePagination';
 import { useState, useEffect, useMemo } from 'react';
 import IssueList from '../components/issues/IssueList';
 import IssueFilter from '../components/issues/IssueFilter';
@@ -91,43 +92,7 @@ const Dashboard = () => {
               onRetry={() => setRetry(value => value + 1)}
             />
 
-            {/* Pagination */}
-            {!error && totalPages > 1 && (
-                <nav aria-label="Issue pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
-                    <button
-                        type="button"
-                        onClick={() => handlePageChange(filters.page - 1)}
-                        disabled={filters.page === 1}
-                        className="px-4 py-2.5 bg-foreground/[0.04] border border-foreground/10 rounded-xl text-body hover:bg-foreground/[0.08] hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed font-medium text-sm">
-                        Previous
-                    </button>
-                
-                <div className="flex gap-2">
-                    {Array.from({ length: totalPages }, (_, index) => (
-                        <button 
-                            type="button"
-                            key={index + 1}
-                            onClick={() => handlePageChange(index + 1)}
-                            aria-current={filters.page === index + 1 ? 'page' : undefined}
-                            className={`w-10 h-10 flex items-center justify-center rounded-xl font-semibold text-sm transition-colors ${
-                                filters.page === index + 1 ? 'bg-teal-700 text-white shadow-[0_0_15px_rgba(20,184,166,0.3)]' : 'bg-foreground/[0.04] border border-foreground/10 text-body hover:bg-foreground/[0.08] hover:text-foreground'
-                            }`}
-                            >
-                                {index + 1}
-                        </button>
-                    ))}
-                </div> 
-
-                <button
-                    type="button"
-                    onClick={() => handlePageChange(filters.page + 1)}
-                    disabled={filters.page === totalPages}
-                    className="px-4 py-2.5 bg-foreground/[0.04] border border-foreground/10 rounded-xl text-body hover:bg-foreground/[0.08] hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed font-medium text-sm"
-                >
-                    Next
-                </button>
-                </nav>
-            )}
+            <IssuePagination page={filters.page} totalPages={totalPages} onChange={handlePageChange} />
         </div>
     </div>
   );

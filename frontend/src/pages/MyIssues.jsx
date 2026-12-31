@@ -1,3 +1,4 @@
+import IssuePagination from '../components/issues/IssuePagination';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import issueService from '../services/issueService';
@@ -112,40 +113,7 @@ const MyIssues = () => {
         ) : (
           <IssueList issues={issues} loading={false} />
         )}
-        {!error && totalPages > 1 && (
-          <div className="mt-12 flex justify-center items-center gap-2">
-            <button
-              type="button"
-              onClick={() => handlePageChange(page - 1)}
-              disabled={page === 1}
-              className="px-4 py-2 bg-foreground/5 border border-foreground/10 rounded-lg text-body hover:bg-foreground/10 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Previous
-            </button>
-            {[...Array(totalPages)].map((_, index) => (
-              <button
-                type="button"
-                key={index + 1}
-                onClick={() => handlePageChange(index + 1)}
-                className={`w-10 h-10 rounded-lg text-sm font-semibold ${
-                  page === index + 1
-                    ? 'bg-teal-700 text-white'
-                    : 'bg-foreground/5 border border-foreground/10 text-body'
-                }`}
-              >
-                {index + 1}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => handlePageChange(page + 1)}
-              disabled={page === totalPages}
-              className="px-4 py-2 bg-foreground/5 border border-foreground/10 rounded-lg text-body hover:bg-foreground/10 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Next
-            </button>
-          </div>
-        )}
+        <IssuePagination page={page} totalPages={totalPages} onChange={handlePageChange} />
         </>
         )}
       </div>
