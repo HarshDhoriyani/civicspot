@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import issueService from '../services/issueService';
 import Loader from '../components/common/Loader';
@@ -8,6 +8,8 @@ import { formatDateTime, getTimeAgo, getCategoryInfo, getStatusInfo } from '../u
 import { ISSUE_CATEGORIES, ISSUE_STATUS } from '../utils/constants';
 
 const IssueDetails = () => {
+  const { state } = useLocation();
+  const boardSearch = state?.boardSearch || '';
   const { id } = useParams();
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
@@ -109,7 +111,7 @@ const IssueDetails = () => {
       <div className="min-h-screen bg-civic-950 flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-display font-bold text-foreground">Issue not found</h2>
-          <button type="button" onClick={() => navigate('/issues')} className="mt-4 text-teal-light hover:text-foreground transition-colors">
+          <button type="button" onClick={() => navigate({ pathname: '/issues', search: boardSearch })} className="mt-4 text-teal-light hover:text-foreground transition-colors">
             ← Go back to issues
           </button>
         </div>
@@ -137,7 +139,7 @@ const IssueDetails = () => {
         {/* Back Button */}
         <button
           type="button"
-          onClick={() => navigate('/issues')}
+          onClick={() => navigate({ pathname: '/issues', search: boardSearch })}
           className="mb-8 flex items-center text-secondary hover:text-foreground transition-colors text-sm font-medium"
         >
           <span className="mr-2">←</span>
